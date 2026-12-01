@@ -295,3 +295,19 @@ html.northstar-gated .nsj-bubble,html.nstour-locked .nsj-bubble{display:none!imp
 @media(prefers-reduced-motion:reduce){html body .nsj-bubble{transition:opacity .2s}}
 html body .split-inline{margin:10px 0 0;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04)}
 html body .split-inline.hidden{display:none}
+/* G5 launch moment: calm space, one steady star */
+.launch-moment{position:fixed;inset:0;z-index:100000;background:radial-gradient(ellipse at 50% 70%,#0b0f1c 0%,#05070d 55%,#000 100%);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;animation:launchIn 1.2s ease forwards;overflow:hidden}
+.launch-moment.launch-leaving{animation:launchOut .9s ease forwards}
+.launch-stars{position:absolute;inset:0;width:100%;height:100%}
+.launch-center{position:relative;z-index:1;width:min(640px,86vw);text-align:center;min-height:9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.launch-line{margin:0;font-size:clamp(1.3rem,4.6vw,2.1rem);line-height:1.35;font-weight:300;letter-spacing:.01em;opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease}
+.launch-line.launch-in{opacity:1;transform:none}
+.launch-line.launch-out{opacity:0;transform:translateY(-6px)}
+.launch-begin{appearance:none;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:14px 44px;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.launch-begin:hover,.launch-begin:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.launch-begin.hidden{display:none}
+.launch-skip{position:absolute;z-index:2;right:max(18px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));appearance:none;border:0;background:transparent;color:rgba(255,255,255,.6);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:10px}
+.launch-skip:hover{color:#fff}
+@keyframes launchIn{to{opacity:1}}
+@keyframes launchOut{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.launch-moment,.launch-line{animation:none;transition:none;opacity:1}.launch-line{transform:none}}
