@@ -649,3 +649,17 @@ Recent work includes local Jarvis review-before-save drafts (PR #12), the compac
 - One fixed voice for Jarvis (`JARVIS_VOICE` in `jarvis-voice.mjs`) and one calm female voice for the launch moment (`LAUNCH_VOICE`). There is no voice picker by design.
 - The app (`jarvis-voice.mjs`) falls back to the browser's own voice if the Worker is unreachable or the allowance is used up. Settings → Sound has a "Test Jarvis voice" button that shows the reason when it falls back.
 - The Cloudflare tool used in chat cannot generate audio, so lines are made on first play, not pre-recorded.
+
+## 1.0 build on `test-branch` (Groups 4 to 7)
+
+Everything below lives on the git branch `test-branch` and is published only to the hidden page `/test-branch/` on main (copy the root files into `test-branch/` via a worktree PR; `README.md` there is separate). Nothing is on the live site until the owner says "launch".
+
+- **Tours (Group 4):** `jarvis-tour.mjs`. The page is locked during a tour; desktop and iPad zoom in on the target, iPhone does not.
+- **Orb (Group 4):** `jarvis-orb.mjs`. Living squishy orb, progress comments, goal pop-ups, quiet mode.
+- **Sounds (Group 4):** generated Web Audio models in `index.html` (fx key `northstar-fx-v4`), plus `Sound.launch`.
+- **Launch moment (Group 5):** `launch-moment.mjs`. Plays once per user (`northstar-launch-v1:<uid>`), voice `athena`, Begin button unlocks audio, Skip always works. Settings → Your introduction replays it. Runs before What's New and the tour.
+- **What's New (Group 6):** `whats-new.mjs`. Add a release at the top of `RELEASES` with the next `n`. Seen state is `data.settings.whatsNew = {n, at}` (cloud-synced). Frequent visitors (last visit within 14 days) see the latest note only; others see every missed note; a brand-new person with no data sees none. People who predate the feature are treated as caught up to `BASELINE_N`. Settings → About → See all updates reopens them.
+- **Install, legal, errors (Group 7):** `manifest.webmanifest`, `sw.js` (caches nothing on purpose), icons, `privacy.html`, `terms.html` (plain-language, not legal advice, no contact email yet), `friendly-errors.mjs` for sign-in and account messages. Settings → Install Northstar.
+- **Account (Group 2 gaps):** delete account (two confirms, Google re-confirm, then deletes the Firestore doc and the user) and version history (daily snapshots in `users/{uid}/versions`, newest 10 kept). The rule for `versions/{day}` is in `firestore.rules` and must be PUBLISHED in Firebase Console before version history works.
+- **Static test servers:** each `tests/*-browser.cjs` serves a fixed asset list. Add any new root file to those lists, and to the published `test-branch/` folder.
+- **Still to do:** a full walkthrough by the owner, then the 24-hour universal countdown (Group 8), built last. Unverified on real devices: voice, sounds, iPhone Safari install.
