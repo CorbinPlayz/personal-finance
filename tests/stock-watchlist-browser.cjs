@@ -9,7 +9,7 @@ const puppeteer = require('puppeteer-core');
 const axePath = require.resolve('axe-core/axe.min.js');
 
 const root = path.join(__dirname, '..'), ledgerKey = 'northstar-finance-v1:local';
-const assets = new Set(['index.html', 'vault-crypto.mjs', 'csv-export.mjs', 'split.mjs', 'portfolio.mjs', 'recurring.mjs', 'finance-graphs.mjs', 'financial-graphs-view.mjs', 'financial-graphs.css', 'stock-watchlist.mjs', 'stock-watchlist-view.mjs', 'stock-history.mjs', 'stock-chart-view.mjs', 'jarvis-tour.mjs', 'launch-moment.mjs', 'jarvis-voice.mjs', 'jarvis-orb.mjs', 'theme-1.css', 'demo-data.mjs', 'stock-watchlist.css']);
+const assets = new Set(['index.html', 'vault-crypto.mjs', 'csv-export.mjs', 'split.mjs', 'portfolio.mjs', 'recurring.mjs', 'finance-graphs.mjs', 'financial-graphs-view.mjs', 'financial-graphs.css', 'stock-watchlist.mjs', 'stock-watchlist-view.mjs', 'stock-history.mjs', 'stock-chart-view.mjs', 'jarvis-tour.mjs', 'launch-moment.mjs', 'whats-new.mjs', 'jarvis-voice.mjs', 'jarvis-orb.mjs', 'theme-1.css', 'demo-data.mjs', 'stock-watchlist.css']);
 const fixture = {
   version: 1,
   accounts: [{ id: 'checking', name: 'Synthetic checking', type: 'Checking', balance: 432.10 }],
@@ -94,7 +94,7 @@ const server = http.createServer((req, res) => {
       };
     });
     await page.goto(base + '/blank');
-    await page.evaluate(({ ledgerKey, data }) => { localStorage.clear(); sessionStorage.clear(); localStorage.setItem('northstar-welcome-seen-v1', '1'); localStorage.setItem(ledgerKey, JSON.stringify(data)); }, { ledgerKey, data });
+    await page.evaluate(({ ledgerKey, data }) => { localStorage.clear(); sessionStorage.clear(); localStorage.setItem('northstar-welcome-seen-v1', '1'); localStorage.setItem(ledgerKey, JSON.stringify({ ...data, settings: { ...(data.settings || {}), whatsNew: data.settings?.whatsNew || { n: 99, at: Date.now() } } })); }, { ledgerKey, data });
     await page.goto(base + '/personal-finance/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(blocked => typeof window.NorthstarLedger === 'function' && window.NorthstarLedger() && (blocked || window.__authCallback), {}, blockFirebase);
     return page;
