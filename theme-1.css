@@ -330,3 +330,19 @@ html body .split-inline.hidden{display:none}
 .wn-foot{padding:14px 24px 20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:flex-end}
 .wn-ok{appearance:none;border:0;border-radius:999px;background:#fff;color:#000;font-weight:600;padding:12px 34px;cursor:pointer;font-size:1rem}
 .login-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}.login-legal a:hover{color:#fff}
+/* Headings stay readable over the flowing ink */
+html body .page-heading .eyebrow,html body .page-heading .page-kicker{color:rgba(255,255,255,.8);text-shadow:0 1px 10px #000,0 0 3px #000}
+html body .page-heading p,html body .page-heading .page-sub{color:rgba(255,255,255,.88);text-shadow:0 1px 12px #000,0 0 3px rgba(0,0,0,.9)}
+html body .stock-disclosure a,html body .stock-connect a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+/* Plan screen: readable summary cards and group headings on black */
+html body .purchase-summary>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:none;color:#fff}
+html body .purchase-summary>div span{color:rgba(255,255,255,.7)}
+html body .purchase-summary>div strong{color:#fff}
+html body .purchase-group-title h2,html body .priority-group .purchase-group-title h2{color:#fff}
+html body .purchase-group-title p{color:rgba(255,255,255,.72)}
+html body .purchase-group-count{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:none}
+/* Stocks heading readable over the ink */
+html body .stock-heading .eyebrow{color:rgba(255,255,255,.82);text-shadow:0 1px 10px #000,0 0 3px #000}
+html body .stock-heading p{color:rgba(255,255,255,.9);text-shadow:0 1px 12px #000,0 0 3px rgba(0,0,0,.9)}
+html body .stk-status{color:rgba(255,255,255,.8)}
+html body [class*="priority-group"] .purchase-group-title h2{color:#fff}
