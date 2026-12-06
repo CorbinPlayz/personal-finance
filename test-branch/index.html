@@ -4175,6 +4175,9 @@ restoreSyncIssue();render();if(vault.state==='locked')showVaultUnlock();initFire
     if (fx.grain) document.body.classList.add('nsx-grain');
     var lowPower = window.matchMedia('(max-width: 900px)').matches || window.matchMedia('(pointer: coarse)').matches;
     if (reduce || lowPower) return;
+    /* The 1.0 theme draws its own slow ink in CSS. This older canvas kept repainting a hidden full-screen layer
+       every frame on desktop and made Chrome freeze, so it only runs if explicitly switched on. */
+    if (!window.NORTHSTAR_LEGACY_INK) return;
 
     /* ink in water */
     var canvas = document.createElement('canvas');
