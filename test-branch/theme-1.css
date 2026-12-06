@@ -40,16 +40,16 @@ html,html body{background:#050506!important;color:var(--text)}
 /* ---------- background: ink in black vinyl ---------- */
 .nsx-ambient,.nsx-ink-wash{display:none!important}
 body::before{
-  content:"";position:fixed;inset:-30%;z-index:0;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1000'%3E%3Cfilter id='i' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0032 .0075' numOctaves='4' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 4.2 -2.6 0 0 -.55'/%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Crect width='1400' height='1000' filter='url(%23i)'/%3E%3C/svg%3E") center/cover no-repeat;
-  opacity:.36;will-change:transform;
-  animation:ns1Flow 170s linear infinite;
+  content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='i' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0024 .0058' numOctaves='3' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 .1 1 .1 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeGaussianBlur stdDeviation='.9'/%3E%3C/filter%3E%3Crect width='1600' height='1000' filter='url(%23i)'/%3E%3C/svg%3E") center/cover no-repeat;
+  opacity:.4;will-change:transform;
+  animation:ns1Flow 140s ease-in-out infinite alternate;
 }
 html::before{
-  content:"";position:fixed;inset:-30%;z-index:0;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1000'%3E%3Cfilter id='i' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0052 .0042' numOctaves='4' seed='47'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 4.2 -2.6 0 0 -.55'/%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Crect width='1400' height='1000' filter='url(%23i)'/%3E%3C/svg%3E") center/cover no-repeat;
+  content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='i' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0042 .0030' numOctaves='3' seed='47'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 .1 1 .1 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeGaussianBlur stdDeviation='.9'/%3E%3C/filter%3E%3Crect width='1600' height='1000' filter='url(%23i)'/%3E%3C/svg%3E") center/cover no-repeat;
   opacity:.28;will-change:transform;
-  animation:ns1FlowBack 230s linear infinite;
+  animation:ns1FlowBack 190s ease-in-out infinite alternate;
 }
 .nsx-ink{display:none!important}
 body::after{
@@ -62,8 +62,8 @@ body::after{
   -webkit-mask-image:radial-gradient(circle,#000 32%,transparent 70%);mask-image:radial-gradient(circle,#000 32%,transparent 70%);
   opacity:.9;animation:ns1Spin 240s linear infinite;
 }
-@keyframes ns1Flow{from{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.12)}to{transform:rotate(360deg) scale(1)}}
-@keyframes ns1FlowBack{from{transform:rotate(0) scale(1.1)}50%{transform:rotate(-180deg) scale(.96)}to{transform:rotate(-360deg) scale(1.1)}}
+@keyframes ns1Flow{from{transform:translate3d(-4%,2%,0) rotate(-6deg) scale(1.05)}to{transform:translate3d(5%,-3%,0) rotate(7deg) scale(1.16)}}
+@keyframes ns1FlowBack{from{transform:translate3d(5%,-2%,0) rotate(8deg) scale(1.15)}to{transform:translate3d(-5%,3%,0) rotate(-5deg) scale(1.04)}}
 @keyframes ns1Spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){body::before,body::after,html::before{animation:none}}
 .app-shell{position:relative;z-index:2}
@@ -369,3 +369,12 @@ html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour) 
 html body .account-portfolio{border-style:dashed!important;border-color:var(--line-strong)!important}
 html body .account-card .muted,html body .account-card .minimum-note{color:rgba(255,255,255,.66)!important}
 html body .account-card .account-balance{letter-spacing:-.02em}
+
+/* Page change: content rises in, one block after another. */
+@keyframes nsPageIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+html body #content.nsx-page-enter>*{animation:nsPageIn .7s cubic-bezier(.16,1,.3,1) both}
+html body #content.nsx-page-enter>*:nth-child(2){animation-delay:.07s}
+html body #content.nsx-page-enter>*:nth-child(3){animation-delay:.14s}
+html body #content.nsx-page-enter>*:nth-child(4){animation-delay:.21s}
+html body #content.nsx-page-enter>*:nth-child(n+5){animation-delay:.28s}
+@media(prefers-reduced-motion:reduce){html body #content.nsx-page-enter>*{animation:none}}
