@@ -366,3 +366,4 @@ html body .modal-backdrop,html body .confirm-backdrop{background:rgba(0,0,0,.8)!
 html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour) body::before,
 html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour)::before,
 html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour) body::after{animation-play-state:paused}
+html body .account-portfolio{border-style:dashed!important;border-color:var(--line-strong)!important}
