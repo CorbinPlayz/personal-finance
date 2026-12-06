@@ -367,3 +367,5 @@ html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour) 
 html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour)::before,
 html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour) body::after{animation-play-state:paused}
 html body .account-portfolio{border-style:dashed!important;border-color:var(--line-strong)!important}
+html body .account-card .muted,html body .account-card .minimum-note{color:rgba(255,255,255,.66)!important}
+html body .account-card .account-balance{letter-spacing:-.02em}
