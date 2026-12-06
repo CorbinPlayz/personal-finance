@@ -40,15 +40,15 @@ html,html body{background:#050506!important;color:var(--text)}
 /* ---------- background: ink in black vinyl ---------- */
 .nsx-ambient,.nsx-ink-wash{display:none!important}
 body::before{
-  content:"";position:fixed;inset:-45%;z-index:0;pointer-events:none;
+  content:"";position:fixed;inset:-30%;z-index:0;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1000'%3E%3Cfilter id='i' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0032 .0075' numOctaves='4' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 4.2 -2.6 0 0 -.55'/%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Crect width='1400' height='1000' filter='url(%23i)'/%3E%3C/svg%3E") center/cover no-repeat;
-  opacity:.36;mix-blend-mode:screen;will-change:transform;
+  opacity:.36;will-change:transform;
   animation:ns1Flow 170s linear infinite;
 }
 html::before{
-  content:"";position:fixed;inset:-45%;z-index:0;pointer-events:none;
+  content:"";position:fixed;inset:-30%;z-index:0;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1000'%3E%3Cfilter id='i' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0052 .0042' numOctaves='4' seed='47'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 4.2 -2.6 0 0 -.55'/%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Crect width='1400' height='1000' filter='url(%23i)'/%3E%3C/svg%3E") center/cover no-repeat;
-  opacity:.28;mix-blend-mode:screen;will-change:transform;
+  opacity:.28;will-change:transform;
   animation:ns1FlowBack 230s linear infinite;
 }
 .nsx-ink{display:none!important}
@@ -346,3 +346,23 @@ html body .stock-heading .eyebrow{color:rgba(255,255,255,.82);text-shadow:0 1px 
 html body .stock-heading p{color:rgba(255,255,255,.9);text-shadow:0 1px 12px #000,0 0 3px rgba(0,0,0,.9)}
 html body .stk-status{color:rgba(255,255,255,.8)}
 html body [class*="priority-group"] .purchase-group-title h2{color:#fff}
+/* ---------- design pass: sleeker headings, deeper ink ---------- */
+/* The label above every title carried no information, so it is gone. */
+html body .page-heading .eyebrow{display:none}
+html body .page-heading h1,html body .stock-heading h1{font-weight:300;font-size:clamp(2.2rem,5.2vw,3.4rem);letter-spacing:-.035em;line-height:1.04}
+html body .page-heading{margin-bottom:26px}
+/* A soft vignette gives the ink depth: bright wisps in the middle, black at the edges. */
+html::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,transparent 0 30%,rgba(5,5,6,.55) 72%,rgba(5,5,6,.9) 100%),linear-gradient(180deg,rgba(5,5,6,.35),transparent 28%,transparent 62%,rgba(5,5,6,.6))}
+
+/* ---------- performance: no live blur over moving ink ---------- */
+/* Blurring every card against an animated background made desktop Chrome crawl and freeze, especially with a dialog open.
+   Panels are slightly more solid instead, which looks the same on black and costs nothing. */
+html body *,html body *::before,html body *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .panel,html body .metric-card{background-color:rgba(13,13,15,.88)}
+html body .topbar{background:rgba(5,5,6,.92)!important}
+html body .mobile-dock,html body .nsx-dock,html body .dock{background:rgba(14,14,16,.94)!important}
+html body .modal-backdrop,html body .confirm-backdrop{background:rgba(0,0,0,.8)!important}
+/* Nothing needs to move behind a dialog, a tour or the launch moment. */
+html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour) body::before,
+html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour)::before,
+html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour) body::after{animation-play-state:paused}
