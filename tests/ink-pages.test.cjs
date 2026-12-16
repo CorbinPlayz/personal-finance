@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs');
 const css=fs.readFileSync(__dirname+'/../theme-1.css','utf8');
 test('ink uses thin veins and drifts without a full spin',()=>{
- assert.match(css,/feFuncA type='table'/);assert.doesNotMatch(css,/@keyframes ns1Flow\{[^}]*rotate\(360deg\)/);
+ assert.match(css,/ink-a\.webp/);assert.doesNotMatch(css,/@keyframes ns1Flow\{[^}]*rotate/);
  assert.doesNotMatch(css,/mix-blend-mode/);
 });
 test('pages animate in when switched',()=>{

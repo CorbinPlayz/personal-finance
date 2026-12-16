@@ -2916,6 +2916,9 @@ function highlightHomeShortcut(){
  void home.offsetWidth; // Restart the brief highlight on repeated activations.
  home.classList.add('home-shortcut-highlight');homeShortcutHighlightTimer=window.setTimeout(clearHomeShortcutHighlight,1000);
 }
+/* Slow ink drift. A timer nudges the ink a few times a second instead of a running CSS animation, which keeps older computers smooth. */
+(function inkDrift(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const root=document.documentElement;let t=0;
+ setInterval(()=>{if(document.hidden||document.querySelector('.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour'))return;t+=.6;root.style.setProperty('--ink-x',(Math.sin(t/38)*3).toFixed(2));root.style.setProperty('--ink-y',(Math.cos(t/51)*1.6).toFixed(2))},600)}catch(e){}})();
 function swapPage(change,instant){const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!instant&&!reduced&&typeof navigator!=='undefined'&&!navigator.webdriver&&typeof document!=='undefined'&&document.startViewTransition){try{document.startViewTransition(change);return}catch(e){}}
  change()}
