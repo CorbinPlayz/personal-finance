@@ -2916,12 +2916,15 @@ function highlightHomeShortcut(){
  void home.offsetWidth; // Restart the brief highlight on repeated activations.
  home.classList.add('home-shortcut-highlight');homeShortcutHighlightTimer=window.setTimeout(clearHomeShortcutHighlight,1000);
 }
-function navigate(nextPage){clearHomeShortcutHighlight();if(nextPage!=='Purchases'){purchaseDetailId=null;try{globalThis.NorthstarMotion?.cancelPurchase()}catch(e){console.warn('Presentation animation was skipped.',e)}}setDockMore(false);page=nextPage;render();window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function swapPage(change,instant){const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!instant&&!reduced&&typeof navigator!=='undefined'&&!navigator.webdriver&&typeof document!=='undefined'&&document.startViewTransition){try{document.startViewTransition(change);return}catch(e){}}
+ change()}
+function navigate(nextPage,instant){clearHomeShortcutHighlight();if(nextPage!=='Purchases'){purchaseDetailId=null;try{globalThis.NorthstarMotion?.cancelPurchase()}catch(e){console.warn('Presentation animation was skipped.',e)}}setDockMore(false);page=nextPage;swapPage(render,instant);window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function navigateHomeShortcut(){
  // A background shortcut must not replace an unfinished form or a locked/loading workspace.
  if(modalState||confirmResolver||window.NorthstarVaultLocked||syncLoading||isWelcomeVisible())return;
  if(page!=='Overview'){
-  navigate('Overview');
+  navigate('Overview',true);
   // Announce the new page to keyboard and screen-reader users without a second scroll.
   const heading=$('content')?.querySelector('h1');if(heading){heading.tabIndex=-1;try{heading.focus({preventScroll:true})}catch{heading.focus()}}
  }else setDockMore(false); // No rerender or scroll when Home is already open.
