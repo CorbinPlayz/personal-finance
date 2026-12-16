@@ -40,16 +40,16 @@ html,html body{background:#050506!important;color:var(--text)}
 /* ---------- background: ink in black vinyl ---------- */
 .nsx-ambient,.nsx-ink-wash{display:none!important}
 body::before{
-  content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='i' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0024 .0058' numOctaves='3' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 .1 1 .1 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeGaussianBlur stdDeviation='.9'/%3E%3C/filter%3E%3Crect width='1600' height='1000' filter='url(%23i)'/%3E%3C/svg%3E") center/cover no-repeat;
+  content:"";position:fixed;inset:-6%;z-index:0;pointer-events:none;
+  background:url("ink-a.webp") center/cover no-repeat;
   opacity:.4;will-change:transform;
-  animation:ns1Flow 140s ease-in-out infinite alternate;
+  transform:translate3d(calc(var(--ink-x,0)*1%),calc(var(--ink-y,0)*1%),0);
 }
 html::before{
-  content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='i' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0042 .0030' numOctaves='3' seed='47'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 .1 1 .1 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeGaussianBlur stdDeviation='.9'/%3E%3C/filter%3E%3Crect width='1600' height='1000' filter='url(%23i)'/%3E%3C/svg%3E") center/cover no-repeat;
-  opacity:.28;will-change:transform;
-  animation:ns1FlowBack 190s ease-in-out infinite alternate;
+  content:"";position:fixed;inset:-6%;z-index:0;pointer-events:none;
+  background:url("ink-b.webp") center/cover no-repeat;
+  opacity:.26;will-change:transform;
+  transform:translate3d(calc(var(--ink-x,0)*-.8%),calc(var(--ink-y,0)*-.6%),0);
 }
 .nsx-ink{display:none!important}
 body::after{
@@ -60,10 +60,10 @@ body::after{
     repeating-radial-gradient(circle,rgba(255,255,255,.045) 0 1px,transparent 1px 6px),
     conic-gradient(from 210deg,transparent 0 12%,rgba(255,255,255,.07) 20%,transparent 30% 56%,rgba(255,255,255,.05) 66%,transparent 76% 100%);
   -webkit-mask-image:radial-gradient(circle,#000 32%,transparent 70%);mask-image:radial-gradient(circle,#000 32%,transparent 70%);
-  opacity:.9;animation:ns1Spin 240s linear infinite;
+  opacity:.9;
 }
-@keyframes ns1Flow{from{transform:translate3d(-4%,2%,0) rotate(-6deg) scale(1.05)}to{transform:translate3d(5%,-3%,0) rotate(7deg) scale(1.16)}}
-@keyframes ns1FlowBack{from{transform:translate3d(5%,-2%,0) rotate(8deg) scale(1.15)}to{transform:translate3d(-5%,3%,0) rotate(-5deg) scale(1.04)}}
+@keyframes ns1Flow{from{transform:translate3d(-3%,1.5%,0)}to{transform:translate3d(3%,-1.5%,0)}}
+@keyframes ns1FlowBack{from{transform:translate3d(3%,-1%,0)}to{transform:translate3d(-3%,1%,0)}}
 @keyframes ns1Spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){body::before,body::after,html::before{animation:none}}
 .app-shell{position:relative;z-index:2}
@@ -391,3 +391,9 @@ html body .topbar::after{content:"";position:absolute;left:0;bottom:-1px;height:
 @keyframes nsSweep{0%{transform:translateX(-100%);opacity:1}100%{transform:translateX(100%);opacity:0}}
 html:has(#content.nsx-page-enter) body .topbar::after{animation:nsSweep .9s ease-out both}
 @media(prefers-reduced-motion:reduce){::view-transition-group(nspage),::view-transition-old(nspage),::view-transition-new(nspage){animation:none}}
+
+/* Signed-out screen: keep it light. Nothing in the hidden app moves, and the big full-screen effects hold still. */
+html.northstar-gated .app-shell *,html.northstar-gated .app-shell *::before,html.northstar-gated .app-shell *::after,
+html.northstar-gated .mobile-dock *,html.northstar-gated .nsj-orb *{animation:none!important}
+html.northstar-gated .login-gate::before,html.northstar-gated .welcome-screen::before,html.northstar-gated .welcome-glow{animation:none!important}
+html.northstar-gated body::before,html.northstar-gated html::before{display:none}
