@@ -378,3 +378,16 @@ html body #content.nsx-page-enter>*:nth-child(3){animation-delay:.14s}
 html body #content.nsx-page-enter>*:nth-child(4){animation-delay:.21s}
 html body #content.nsx-page-enter>*:nth-child(n+5){animation-delay:.28s}
 @media(prefers-reduced-motion:reduce){html body #content.nsx-page-enter>*{animation:none}}
+
+/* Stepped-up page change (Chrome and Safari): the old page lifts away, the new one settles in with a light sweep. */
+html body #content{view-transition-name:nspage}
+::view-transition-group(nspage){animation-duration:.55s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+::view-transition-old(nspage){animation:nsOut .26s cubic-bezier(.5,0,.9,.4) both}
+::view-transition-new(nspage){animation:nsIn .6s cubic-bezier(.16,1,.3,1) .12s both}
+@keyframes nsOut{to{opacity:0;transform:translateY(-14px) scale(.985)}}
+@keyframes nsIn{from{opacity:0;transform:translateY(26px) scale(1.012)}to{opacity:1;transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+html body .topbar::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:translateX(-100%);opacity:0}
+@keyframes nsSweep{0%{transform:translateX(-100%);opacity:1}100%{transform:translateX(100%);opacity:0}}
+html:has(#content.nsx-page-enter) body .topbar::after{animation:nsSweep .9s ease-out both}
+@media(prefers-reduced-motion:reduce){::view-transition-group(nspage),::view-transition-old(nspage),::view-transition-new(nspage){animation:none}}
