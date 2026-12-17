@@ -397,3 +397,12 @@ html.northstar-gated .app-shell *,html.northstar-gated .app-shell *::before,html
 html.northstar-gated .mobile-dock *,html.northstar-gated .nsj-orb *{animation:none!important}
 html.northstar-gated .login-gate::before,html.northstar-gated .welcome-screen::before,html.northstar-gated .welcome-glow{animation:none!important}
 html.northstar-gated body::before,html.northstar-gated html::before{display:none}
+
+/* Design pass: strictly black and white. */
+html body .ns-goal-ring circle:first-of-type{stroke:rgba(255,255,255,.14)!important}
+html body .ns-goal-ring circle:last-of-type{stroke:#fff!important}
+html body .ns-goal-ring b{color:#fff!important}
+html body .goal-progress-track .progress-fill,html body .goal-card .progress-fill{background:linear-gradient(90deg,#5c5c62,#fff)!important}
+html body .stock-heading .eyebrow{display:none}
+html body .stock-heading h1{font-weight:300;letter-spacing:-.035em;font-size:clamp(2.4rem,5vw,4rem);line-height:1.02}
+html body .stock-intro{border:0!important;background:transparent!important;box-shadow:none!important}
