@@ -12,3 +12,8 @@ test('page switch uses view transitions, but not for the home shortcut or reduce
  assert.match(html,/function swapPage\(change,instant\)/);assert.match(html,/startViewTransition/);
  assert.match(html,/navigate\('Overview',true\)/);assert.match(css,/view-transition-name:nspage/);
 });
+test('slow computers fall back to a light mode and caches are busted',()=>{
+ const html=fs.readFileSync(__dirname+'/../index.html','utf8');
+ assert.match(html,/function autoLite\(\)/);assert.match(html,/theme-1\.css\?v=/);
+ assert.match(css,/html\.ns-lite \*/);assert.match(css,/ink-a\.webp\?v=/);
+});
