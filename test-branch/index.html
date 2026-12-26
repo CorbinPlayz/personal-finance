@@ -1689,7 +1689,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </style>
 <link rel="stylesheet" href="./financial-graphs.css">
 <link rel="stylesheet" href="./stock-watchlist.css">
-<link rel="stylesheet" href="./theme-1.css">
+<link rel="stylesheet" href="./theme-1.css?v=20261226">
 <style>
 /* Recurring bills and income */
 .tx-totals{margin:6px 0 0;font-size:.92rem}.portfolio-panel{margin:18px 0}.portfolio-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:8px 0 12px}.portfolio-summary small{display:block;font-size:12px;opacity:.7}.portfolio-summary strong{font-size:1.15rem}.portfolio-lots{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.portfolio-lot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid rgba(128,128,128,.25);border-radius:12px}.lot-main,.lot-now{display:grid;gap:2px}.lot-main span,.lot-now span{font-size:12.5px}.lot-actions{display:flex;gap:6px}.portfolio-chart{margin:10px 0;color:#254d46}.portfolio-chart svg{width:100%;max-width:420px;height:64px}.portfolio-chart figcaption,.portfolio-split{font-size:12px;opacity:.75}.portfolio-empty{padding:12px 0}.split-rows{display:grid;gap:8px;margin:12px 0}.split-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.split-percent{display:flex;align-items:center;gap:6px}.split-percent input{width:92px}.split-total{font-weight:700;margin:8px 0}.split-total.split-ok{color:#1d6b4a}.split-warning{color:#9a3b2e;font-weight:600;margin:8px 0}@keyframes nsxGrow{from{transform:scaleX(0)}}.nsx-page-enter .progress-fill,.nsx-page-enter .account-balance-fill{transform-origin:left;animation:nsxGrow .8s cubic-bezier(.2,.8,.2,1) both}.toast-undo{background:transparent;border:1px solid #ffffff55;color:inherit;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer}.toast-undo:hover{background:#ffffff22}.fx-volume-line{display:flex;align-items:center;gap:12px;margin:12px 0 4px;font-size:13px;font-weight:600}.fx-volume-line input{flex:1;max-width:260px}.recurring-panel{margin-bottom:18px}
@@ -2916,6 +2916,17 @@ function highlightHomeShortcut(){
  void home.offsetWidth; // Restart the brief highlight on repeated activations.
  home.classList.add('home-shortcut-highlight');homeShortcutHighlightTimer=window.setTimeout(clearHomeShortcutHighlight,1000);
 }
+/* Light mode: if this computer draws the page slowly, switch the moving effects off. Remembered on this device. ?lite=1 forces it on, ?lite=0 off. */
+(function autoLite(){try{const root=document.documentElement,K='northstar-lite-v1',q=new URLSearchParams(location.search).get('lite');
+ if(q==='0'){localStorage.removeItem(K)}else if(q==='1'){localStorage.setItem(K,'1')}
+ if(localStorage.getItem(K)==='1'){root.classList.add('ns-lite');return}
+ let n=0,t0=0,rounds=0;const probe=now=>{if(document.hidden){t0=0;n=0;requestAnimationFrame(probe);return}
+  if(!t0){t0=now;n=0;requestAnimationFrame(probe);return}n++;
+  if(now-t0>=2500){const fps=n/((now-t0)/1000);rounds++;
+   if(fps<24){root.classList.add('ns-lite');try{localStorage.setItem(K,'1')}catch(e){}return}
+   if(rounds>=3)return;t0=0}
+  requestAnimationFrame(probe)};
+ setTimeout(()=>requestAnimationFrame(probe),1500)}catch(e){}})();
 /* Slow ink drift. A timer nudges the ink a few times a second instead of a running CSS animation, which keeps older computers smooth. */
 (function inkDrift(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const root=document.documentElement;let t=0;
  setInterval(()=>{if(document.hidden||document.querySelector('.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour'))return;t+=.6;root.style.setProperty('--ink-x',(Math.sin(t/38)*3).toFixed(2));root.style.setProperty('--ink-y',(Math.cos(t/51)*1.6).toFixed(2))},600)}catch(e){}})();

@@ -41,13 +41,13 @@ html,html body{background:#050506!important;color:var(--text)}
 .nsx-ambient,.nsx-ink-wash{display:none!important}
 body::before{
   content:"";position:fixed;inset:-6%;z-index:0;pointer-events:none;
-  background:url("ink-a.webp") center/cover no-repeat;
+  background:url("ink-a.webp?v=2") center/cover no-repeat;
   opacity:.4;will-change:transform;
   transform:translate3d(calc(var(--ink-x,0)*1%),calc(var(--ink-y,0)*1%),0);
 }
 html::before{
   content:"";position:fixed;inset:-6%;z-index:0;pointer-events:none;
-  background:url("ink-b.webp") center/cover no-repeat;
+  background:url("ink-b.webp?v=2") center/cover no-repeat;
   opacity:.26;will-change:transform;
   transform:translate3d(calc(var(--ink-x,0)*-.8%),calc(var(--ink-y,0)*-.6%),0);
 }
@@ -406,3 +406,8 @@ html body .goal-progress-track .progress-fill,html body .goal-card .progress-fil
 html body .stock-heading .eyebrow{display:none}
 html body .stock-heading h1{font-weight:300;letter-spacing:-.035em;font-size:clamp(2.4rem,5vw,4rem);line-height:1.02}
 html body .stock-intro{border:0!important;background:transparent!important;box-shadow:none!important}
+
+/* Light mode (automatic on slow computers): nothing moves, no big drifting layers. */
+html.ns-lite *,html.ns-lite *::before,html.ns-lite *::after{animation:none!important;transition:none!important}
+html.ns-lite body::before,html.ns-lite::before,html.ns-lite::after,html.ns-lite body::after{display:none!important}
+html.ns-lite body{background:#050506!important}
