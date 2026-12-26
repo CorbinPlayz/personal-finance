@@ -25,32 +25,65 @@ export function createLaunch(env) {
   const mark = uid => { try { storage.setItem(launchKey(uid), '1'); } catch (e) { /* private mode: it may show again */ } };
   const reduced = () => { try { return !!win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 
+  /* Sky, shared with play(): phase 'wait' (calm sky) -> 'jump' (stars streak past) -> 'talk' (a
+     constellation joins up, one star per line) -> 'open' (the north star opens like a door). */
+  const sky = { phase: 'wait', since: 0, told: 0 };
+  const setSky = phase => { sky.phase = phase; sky.since = win.performance.now(); };
+  function glowSprite(size) {
+    const c = doc.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'); if (!g) return c;
+    const r = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.12, 'rgba(255,255,255,.62)'); r.addColorStop(0.4, 'rgba(255,255,255,.13)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = r; g.fillRect(0, 0, size, size); return c;
+  }
+  function starPath(ctx, x, y, r, waist = 0.13) {
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) { const a = -Math.PI / 2 + i * Math.PI / 2, b = a + Math.PI / 4, n = a + Math.PI / 2; if (!i) ctx.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); ctx.quadraticCurveTo(x + Math.cos(b) * r * waist, y + Math.sin(b) * r * waist, x + Math.cos(n) * r, y + Math.sin(n) * r); }
+    ctx.closePath();
+  }
   function drawStars(canvas) {
     const ctx = canvas.getContext && canvas.getContext('2d'); if (!ctx) return;
-    const still = reduced();
-    let w = 0, h = 0, t0 = 0;
-    const stars = Array.from({ length: 150 }, (_, i) => ({ x: ((i * 7919) % 1000) / 1000, y: ((i * 104729) % 1000) / 1000, r: 0.4 + ((i * 31) % 10) / 9, s: 0.00002 + ((i * 17) % 10) / 400000, p: i }));
+    const still = reduced(), glow = glowSprite(160), born = win.performance.now(); setSky('wait'); sky.told = 0;
+    let w = 0, h = 0, last = 0, mx = 0, my = 0, ex = 0, ey = 0;
+    const stars = Array.from({ length: 240 }, (_, i) => { const a = i * 2.39996, r = (i + 0.5) / 240; return { a, r, z: 0.25 + ((i * 7919) % 1000) / 1330, p: i }; });
+    /* six points that join up to lead the eye to the north star */
+    const trail = [[-0.42, 0.16], [-0.29, 0.07], [-0.33, -0.09], [-0.2, -0.17], [-0.13, -0.04], [0, 0]];
     const fit = () => { const d = Math.min(win.devicePixelRatio || 1, 1.25); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * d; canvas.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
-    fit();
-    let last = 0;
+    fit(); win.addEventListener('resize', fit);
+    const look = e => { mx = e.clientX / w - 0.5; my = e.clientY / h - 0.5; }; root.addEventListener('pointermove', look, { passive: true });
     const frame = now => {
-      if (!root) return;
-      if (now - last < 32) { if (!still) raf = win.requestAnimationFrame(frame); return; }
-      last = now;
-      if (!t0) t0 = now;
-      const t = now - t0, rise = Math.min(1, Math.max(0, (t - 1500) / 9000));
-      ctx.clearRect(0, 0, w, h);
+      if (!canvas.isConnected) { win.removeEventListener('resize', fit); return; }
+      if (now - last < 30 && !still) { raf = win.requestAnimationFrame(frame); return; }
+      last = now; const t = (now - born) / 1000, q = Math.max(0, (now - sky.since) / 1000);
+      ex += (mx - ex) * 0.06; ey += (my - ey) * 0.06;
+      const cx = w / 2 - ex * 26, cy = h * 0.34 - ey * 18, far = Math.hypot(w, h) * 0.62;
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+      const jump = sky.phase === 'jump' ? Math.sin(Math.min(1, q / 1.9) * Math.PI) : 0;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff';
       for (const s of stars) {
-        const x = ((s.x + t * s.s) % 1) * w, y = s.y * h, a = 0.35 + 0.35 * Math.sin(t / 900 + s.p);
-        ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.2832); ctx.fill();
+        let r = s.r + t * 0.004 * s.z; if (sky.phase === 'jump') s.r += jump * 0.05 * s.z; if (s.r > 1) s.r -= 1; r = Math.sqrt(r % 1);
+        const a = s.a + t * 0.006, x = cx + Math.cos(a) * r * far - ex * 60 * s.z, y = cy + Math.sin(a) * r * far - ey * 40 * s.z;
+        ctx.globalAlpha = Math.min(1, r * 6) * (0.3 + 0.55 * s.z) * (0.75 + 0.25 * Math.sin(t * 1.4 + s.p));
+        if (jump > 0.04) { const l = jump * 150 * s.z * (0.3 + r); ctx.lineWidth = 0.5 + s.z; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); ctx.stroke(); }
+        else { const d = 0.7 + s.z * 1.5; ctx.fillRect(x, y, d, d); }
       }
-      /* The north star: one steady point that slowly rises and brightens. */
-      const cx = w / 2, cy = h * (0.62 - 0.32 * rise), glow = 18 + 70 * rise;
-      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, glow);
-      g.addColorStop(0, 'rgba(255,255,255,' + (0.35 + 0.65 * rise).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, glow, 0, 6.2832); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,' + (0.25 + 0.5 * rise).toFixed(3) + ')'; ctx.lineWidth = 1;
-      const L = 8 + 26 * rise; ctx.beginPath(); ctx.moveTo(cx - L, cy); ctx.lineTo(cx + L, cy); ctx.moveTo(cx, cy - L); ctx.lineTo(cx, cy + L); ctx.stroke();
+      /* the constellation */
+      const size = Math.min(w * 0.9, h * 0.8), at = i => [cx + trail[i][0] * size, cy + trail[i][1] * size];
+      const talking = sky.phase === 'talk' || sky.phase === 'open';
+      if (talking) {
+        const upto = Math.min(trail.length - 1, sky.told); sky.shown = (sky.shown || 0) + (upto - (sky.shown || 0)) * 0.05;
+        ctx.lineWidth = 1; ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.moveTo(...at(0));
+        for (let i = 1; i < trail.length; i++) { const f = Math.min(1, Math.max(0, sky.shown - i + 1)); if (!f) break; const [ax, ay] = at(i - 1), [bx, by] = at(i); ctx.lineTo(ax + (bx - ax) * f, ay + (by - ay) * f); } ctx.stroke();
+        for (let i = 0; i < trail.length - 1; i++) { const f = Math.min(1, Math.max(0, sky.shown - i + 1)); if (!f) break; const [x, y] = at(i), g = 34 * f; ctx.globalAlpha = f * 0.9; ctx.drawImage(glow, x - g / 2, y - g / 2, g, g); }
+      }
+      /* the north star: it grows brighter with every line */
+      const grown = talking ? 0.35 + 0.65 * (sky.shown || 0) / (trail.length - 1) : 0.22 + 0.05 * Math.sin(t * 1.2), g = size * (0.16 + grown * 0.62);
+      ctx.globalAlpha = Math.min(1, 0.25 + grown * 0.6); ctx.drawImage(glow, cx - g / 2, cy - g / 2, g, g);
+      ctx.globalAlpha = Math.min(1, 0.45 + grown); starPath(ctx, cx, cy, size * (0.035 + grown * 0.11) * (1 + 0.03 * Math.sin(t * 2.1)), 0.09); ctx.fill();
+      if (sky.phase === 'open') {
+        const k = Math.min(1, q / 1.25), e = k * k * k, R = size * 0.15 + e * Math.hypot(w, h) * 4.2;
+        ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out'; starPath(ctx, cx, cy, R, 0.16); ctx.fill();
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1 - k; ctx.lineWidth = 2; starPath(ctx, cx, cy, R, 0.16); ctx.stroke();
+      }
       if (!still) raf = win.requestAnimationFrame(frame);
     };
     raf = win.requestAnimationFrame(frame);
@@ -69,11 +102,11 @@ export function createLaunch(env) {
 
   function finish(uid, completed) {
     if (!root) return;
-    if (raf) { try { win.cancelAnimationFrame(raf); } catch (e) { /* ignore */ } raf = 0; }
     try { env.cancel && env.cancel(); } catch (e) { /* ignore */ }
     const el = root; root = null; running = false;
+    if (!reduced()) setSky('open'); /* the north star opens and the app is behind it */
     el.classList.add('launch-leaving');
-    setTimer(() => { try { el.remove(); } catch (e) { /* ignore */ } try { env.onDone && env.onDone(completed); } catch (e) { /* ignore */ } }, 900);
+    setTimer(() => { if (raf) { try { win.cancelAnimationFrame(raf); } catch (e) { /* ignore */ } raf = 0; } try { el.remove(); } catch (e) { /* ignore */ } try { env.onDone && env.onDone(completed); } catch (e) { /* ignore */ } }, reduced() ? 200 : 1250);
   }
 
   async function play(uid) {
@@ -81,7 +114,10 @@ export function createLaunch(env) {
     const line = root.querySelector('#launchLine'), begin = root.querySelector('#launchBegin');
     begin.classList.add('hidden'); root.classList.add('launch-playing');
     try { env.prefetch && env.prefetch(LAUNCH_LINES, voiceId); } catch (e) { /* ignore */ }
+    if (!reduced()) { setSky('jump'); await wait(1900); }
+    setSky('talk'); sky.shown = 0;
     for (let i = 0; i < LAUNCH_LINES.length && !cancelled; i++) {
+      sky.told = i + 1;
       const text = LAUNCH_LINES[i];
       line.textContent = text; line.classList.remove('launch-out'); line.classList.add('launch-in');
       const spoken = Promise.resolve().then(() => env.speak ? env.speak(text, voiceId) : null).catch(() => null);
