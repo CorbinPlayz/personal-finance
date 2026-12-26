@@ -9,7 +9,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const root = path.join(__dirname, '..'), ledgerKey = 'northstar-finance-v1:local';
-const assets = new Set(['index.html', 'vault-crypto.mjs', 'csv-export.mjs', 'split.mjs', 'portfolio.mjs', 'recurring.mjs', 'finance-graphs.mjs', 'financial-graphs-view.mjs', 'financial-graphs.css', 'stock-watchlist.mjs', 'stock-watchlist-view.mjs', 'stock-history.mjs', 'stock-chart-view.mjs', 'jarvis-tour.mjs', 'stock-watchlist.css']);
+const assets = new Set(['fx.mjs', 'index.html', 'vault-crypto.mjs', 'csv-export.mjs', 'split.mjs', 'portfolio.mjs', 'recurring.mjs', 'finance-graphs.mjs', 'financial-graphs-view.mjs', 'financial-graphs.css', 'stock-watchlist.mjs', 'stock-watchlist-view.mjs', 'stock-history.mjs', 'stock-chart-view.mjs', 'jarvis-tour.mjs', 'whats-new.mjs', 'friendly-errors.mjs', 'jarvis-voice.mjs', 'jarvis-orb.mjs', 'theme-1.css','ink-a.webp','ink-b.webp', 'demo-data.mjs', 'stock-watchlist.css']);
 const WORKER = 'https://northstar-finance-ai.camc-cf76.workers.dev/';
 const firebase = {
   'firebase-app.js': 'export function getApps(){return []} export function initializeApp(){return {}}',
@@ -37,7 +37,7 @@ const server = http.createServer((req, res) => {
   if (pathname === '/blank') return void res.end('<!doctype html><title>Setup</title>');
   const filename = pathname === '/personal-finance/' ? 'index.html' : pathname.replace('/personal-finance/', '');
   if (!pathname.startsWith('/personal-finance/') || !assets.has(filename)) return void res.writeHead(404).end('Not found');
-  res.writeHead(200, { 'Content-Type': filename.endsWith('.mjs') ? 'application/javascript' : filename.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.writeHead(200, { 'Content-Type': filename.endsWith('.webp') ? 'image/webp' : filename.endsWith('.mjs') ? 'application/javascript' : filename.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(fs.readFileSync(path.join(root, filename)));
 });
 
@@ -48,7 +48,7 @@ const fixture = { version: 1, accounts: [{ id: 'a1', name: 'Checking', type: 'Ch
   const base = `http://127.0.0.1:${server.address().port}`;
   let browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const errors = []; let passed = 0;
-  async function check(name, fn) { try { await fn(); console.log('PASS', name); passed++; } catch (e) { console.error('FAIL', name); throw e; } }
+  async function check(name, fn) { if (process.env.ONLY && !name.includes(process.env.ONLY)) return; try { await fn(); console.log('PASS', name); passed++; } catch (e) { console.error('FAIL', name); throw e; } }
   async function open({ phone = false, seen = [] } = {}) {
     const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 900 } });
     const page = await ctx.newPage(); page.setDefaultTimeout(10000);
@@ -74,7 +74,7 @@ const fixture = { version: 1, accounts: [{ id: 'a1', name: 'Checking', type: 'Ch
       return route.abort();
     });
     await page.goto(base + '/blank');
-    await page.evaluate(({ ledgerKey, data, seen }) => { localStorage.clear(); localStorage.setItem(ledgerKey, JSON.stringify(data)); seen.forEach(k => localStorage.setItem('northstar-tour-v1:alice:' + k, '1')); }, { ledgerKey, data: fixture, seen });
+    await page.evaluate(({ ledgerKey, data, seen }) => { localStorage.clear(); localStorage.setItem('northstar-launch-v1:alice', '1'); localStorage.setItem(ledgerKey, JSON.stringify({ ...data, settings: { ...(data.settings || {}), whatsNew: data.settings?.whatsNew || { n: 99, at: Date.now() } } })); seen.forEach(k => localStorage.setItem('northstar-tour-v1:alice:' + k, '1')); }, { ledgerKey, data: fixture, seen });
     await page.goto(base + '/personal-finance/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.__authCallback);
     return page;
@@ -182,6 +182,21 @@ const fixture = { version: 1, accounts: [{ id: 'a1', name: 'Checking', type: 'Ch
     assert.equal(await p3.$eval('.nsx-sound', e => e.getAttribute('aria-pressed')), 'false', 'the sound button is muted');
     await p3.evaluate(() => document.querySelector('#mobileDock [data-page="Goals"]').click()); await waitTour(p3, 'Goals');
     assert.equal(await p3.evaluate(() => window.__spoken.filter(s => s.text.trim()).length), 0, 'muted means no voice');
+  });
+  await check('the screen is locked during a tour; desktop zooms in on what is explained, phones do not; Skip frees everything', async () => {
+    for (const phone of [false, true]) {
+      const p = await open({ phone, seen: ['Intro', 'Overview'] }); await signIn(p);
+      await p.evaluate(() => document.querySelector('#mobileDock [data-page="Goals"]').click()); await waitTour(p, 'Goals');
+      assert.ok(await p.evaluate(() => document.documentElement.classList.contains('nstour-locked')), 'locked while the tour plays');
+      assert.ok(await p.evaluate(() => { const e = new WheelEvent('wheel', { deltaY: 300, cancelable: true, bubbles: true }); document.body.dispatchEvent(e); return e.defaultPrevented; }), 'wheel scrolling is blocked');
+      assert.ok(await p.evaluate(() => { const e = new KeyboardEvent('keydown', { key: ' ', cancelable: true, bubbles: true }); document.body.dispatchEvent(e); return e.defaultPrevented; }), 'the space bar cannot scroll the page');
+      let zoomed = false;
+      for (let i = 0; i < 7; i++) { if (/scale/.test(await p.$eval('#content', e => e.style.transform))) zoomed = true; await p.clock.runFor(4300); }
+      if (phone) assert.ok(!zoomed, 'phones are never zoomed');
+      await p.evaluate(() => document.querySelector('.nstour-skip') && document.querySelector('.nstour-skip').click());
+      assert.ok(!(await p.evaluate(() => document.documentElement.classList.contains('nstour-locked'))), 'unlocked after the tour');
+      assert.ok(!/scale/.test(await p.$eval('#content', e => e.style.transform)), 'zoom reset after the tour');
+    }
   });
   await check('no page errors', async () => { assert.deepEqual(errors, []); });
   console.log(`${passed} tour and sound checks passed`);

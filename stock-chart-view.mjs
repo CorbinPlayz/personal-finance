@@ -3,6 +3,8 @@
    libraries. Every value placed in markup passes through esc(). */
 import { DAY, fmtDate, fmtUsd, fmtUsdExact, viewStats, decimate, niceTicks, timeTicks, nearestIndex, zoomView, panView, rangeView, activeRange, clampView, minSpanFor } from './stock-history.mjs';
 
+/* Show our own plain messages as they are; hide raw browser/script errors. */
+const plainHistoryError = err => { const m = String((err && err.message) || ''); return !m || /is not a function|is not defined|undefined|Failed to fetch|NetworkError|Load failed|TypeError|ReferenceError|Unexpected token/i.test(m) ? 'We could not load the price history right now. Check your connection and try again.' : m; };
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PAD = { l: 10, r: 58, t: 12, b: 26 };
 const f1 = n => (Math.round(n * 10) / 10).toString();
@@ -42,7 +44,7 @@ export function portfolioChartShell() {
   return `<section class="panel stk-pf" aria-labelledby="stkPfTitle"><div class="panel-head"><div><h2 id="stkPfTitle">Portfolio value over time</h2><p>Daily closing prices of the stocks you track, from your first purchase date. The line steps up on the day you add shares.</p></div></div><div id="pfChartBody" class="stk-pf-body"><p class="stk-status">Loading your portfolio history…</p></div></section>`;
 }
 export function portfolioChartMessage(text, retry = false) {
-  return `<p class="stk-status" role="status">${esc(text)}</p>${retry ? '<button type="button" class="stk-btn" data-action="pf-chart-retry">Try again</button>' : ''}`;
+  return `<p class="stk-status" role="status">${esc(plainHistoryError({ message: text }))}</p>${retry ? '<button type="button" class="stk-btn" data-action="pf-chart-retry">Try again</button>' : ''}`;
 }
 
 export function mountPortfolioChart(host, model) {
@@ -52,6 +54,7 @@ export function mountPortfolioChart(host, model) {
   const gain = value[value.length - 1] - cost[cost.length - 1];
   const notes = [];
   if (model.undated) notes.push(`${model.undated} ${model.undated === 1 ? 'purchase has' : 'purchases have'} no date, so ${model.undated === 1 ? 'it starts' : 'they start'} today. Add the purchase date to place ${model.undated === 1 ? 'it' : 'them'} on the chart.`);
+  if (model.earlier > 0) notes.push(`${model.earlier} ${model.earlier === 1 ? 'purchase was' : 'purchases were'} made before ${fmtDate(model.firstT)}. The chart shows the last 5 years, so ${model.earlier === 1 ? 'it is' : 'they are'} counted from the first day shown.`);
   if (model.missing.length) notes.push(`No price history for ${model.missing.slice(0, 6).join(', ')}${model.missing.length > 6 ? '…' : ''}; ${model.missing.length === 1 ? 'it is' : 'they are'} counted at the price you paid.`);
   host.innerHTML = `<div class="stk-readout" id="${id}-read"></div><div class="stk-plot stk-plot-static" id="${id}-plot" tabindex="0" role="img" aria-label="Portfolio value from ${esc(fmtUsd(value[0]))} on ${esc(fmtDate(t[0]))} to ${esc(fmtUsd(value[value.length - 1]))} on ${esc(fmtDate(t[t.length - 1]))}; you put in ${esc(fmtUsd(cost[cost.length - 1]))}"></div><ul class="stk-legend"><li><i class="stk-key stk-key-line"></i>Portfolio value</li><li><i class="stk-key stk-key-dash"></i>Money you put in</li><li><i class="stk-key stk-key-dot"></i>Shares added</li></ul>${notes.map(n => `<p class="stk-note">${esc(n)}</p>`).join('')}<p class="stk-note">Tap or hover the chart to read a day. Values use daily closing prices and the shares you typed in; they are not bank or broker data.</p>`;
   const plot = host.querySelector('#' + id + '-plot'), read = host.querySelector('#' + id + '-read');
@@ -236,7 +239,7 @@ export function openStockChart({ symbol, name = '', lots = [], load, opener = nu
       body.innerHTML = ''; chart = mountZoomChart(body, { symbol, series: res.series, lots, source: res.source });
     }).catch(err => {
       if (closed) return;
-      body.innerHTML = `<p class="stk-status stk-error" role="alert">${esc(err && err.message || 'Could not load the price history.')}</p><button type="button" class="stk-btn" data-retry>Try again</button>`;
+      body.innerHTML = `<p class="stk-status stk-error" role="alert">${esc(plainHistoryError(err))}</p><button type="button" class="stk-btn" data-retry>Try again</button>`;
       body.querySelector('[data-retry]').addEventListener('click', run);
     });
   };

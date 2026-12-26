@@ -643,3 +643,32 @@ Recent work includes local Jarvis review-before-save drafts (PR #12), the compac
 - **Client files.** `stock-history.mjs` (pure: series builder with jumps on buy dates, zoom/pan maths, ticks, decimation, request loader with 4-at-once limit and no caching of failures), `stock-chart-view.mjs` (SVG + pointer/touch controller + modal), styles at the end of `stock-watchlist.css`, wiring in `index.html` (`ensurePortfolioChart`, `openStockChartFor`, `stock-chart` and `pf-chart-retry` actions). Purchases without a date start "today" and a note says so; symbols with no history are valued at the price paid.
 - **Touch rules that matter.** The zoomable plot has `touch-action:none` and handles `gesture*` events so iOS Safari does not zoom the page. The sheet sits at z-index 1700, above the Jarvis orb (1500) and panel (1600). Keep it above them.
 - **Tests.** `tests/history.test.mjs`, `tests/stock-history.test.mjs` (run by `node --test tests/*.test.*`), and `tests/stock-chart-browser.cjs` (Playwright + Chromium: desktop mouse, iPhone-size real touch pinch/pan/double-tap, error and empty states). The browser test is not part of the unit run and is not a real-Safari test; try pinch on a real iPhone after deploying.
+
+## Jarvis voice (Group 4)
+- The Worker has a `tts` mode (`cloudflare-worker/src/tts.js`): Workers AI Aura-1 turns text into mp3. Lines are saved in the KV namespace `northstar-voice` (binding `VOICE`) under a hash of voice + text, so each line is generated once and then served free. Limits: 4,000 new characters a day for everyone, 30 new lines a day per person; saved lines always play.
+- One fixed voice for Jarvis (`JARVIS_VOICE` in `jarvis-voice.mjs`) and one calm female voice for the launch moment (`LAUNCH_VOICE`). There is no voice picker by design.
+- The app (`jarvis-voice.mjs`) falls back to the browser's own voice if the Worker is unreachable or the allowance is used up. Settings → Sound has a "Test Jarvis voice" button that shows the reason when it falls back.
+- The Cloudflare tool used in chat cannot generate audio, so lines are made on first play, not pre-recorded.
+
+## 1.0 build on `test-branch` (Groups 4 to 7)
+
+Everything below lives on the git branch `test-branch` and is published only to the hidden page `/test-branch/` on main (copy the root files into `test-branch/` via a worktree PR; `README.md` there is separate). Live since 2026-12-26.
+
+- **Tours (Group 4):** `jarvis-tour.mjs`. The page is locked during a tour; desktop and iPad zoom in on the target, iPhone does not.
+- **Orb (Group 4):** `jarvis-orb.mjs`. Living squishy orb, progress comments, goal pop-ups, quiet mode.
+- **Sounds (Group 4):** generated Web Audio models in `index.html` (fx key `northstar-fx-v4`), plus `Sound.launch`.
+- **Launch moment (Group 5):** `launch-moment.mjs`. Plays once per user (`northstar-launch-v1:<uid>`), voice `athena`, Begin button unlocks audio, Skip always works. Settings → Your introduction replays it. Runs before What's New and the tour.
+- **What's New (Group 6):** `whats-new.mjs`. Add a release at the top of `RELEASES` with the next `n`. Seen state is `data.settings.whatsNew = {n, at}` (cloud-synced). Frequent visitors (last visit within 14 days) see the latest note only; others see every missed note; a brand-new person with no data sees none. People who predate the feature are treated as caught up to `BASELINE_N`. Settings → About → See all updates reopens them.
+- **Install, legal, errors (Group 7):** `manifest.webmanifest`, `sw.js` (caches nothing on purpose), icons, `privacy.html`, `terms.html` (plain-language, not legal advice, no contact email yet), `friendly-errors.mjs` for sign-in and account messages. Settings → Install Northstar.
+- **Account (Group 2 gaps):** delete account (two confirms, Google re-confirm, then deletes the Firestore doc and the user) and version history (daily snapshots in `users/{uid}/versions`, newest 10 kept). The rule for `versions/{day}` is in `firestore.rules` and must be PUBLISHED in Firebase Console before version history works.
+- **Static test servers:** each `tests/*-browser.cjs` serves a fixed asset list. Add any new root file to those lists, and to the published `test-branch/` folder.
+- **Still to do:** a full walkthrough by the owner, then the 3-minute universal countdown (Group 8, changed from 24 hours), built last. Unverified on real devices: voice, sounds, iPhone Safari install.
+
+- **Big design pass (after Group 7):** `fx.mjs` is the whole motion layer (decoration only, never touches money data): live liquid ink on a small canvas, cursor light and ring, leaning primary buttons, tilting cards with an edge light, magnifying dock, bar-chart read-out, ink-drop page change (View Transitions from the click point), rolling balance digits, settling headlines, goal constellation. One frame loop that sleeps when idle.
+  - Off under `html.ns-lite` and reduced motion. On slow computers extras leave one at a time (`setTier` in `fx.mjs`: 1 light, 2 ink and edge, 3 tilt and ring; remembered per visit in sessionStorage `northstar-fx-tier`). `autoLite` now needs two slow readings in a row, and Settings → Motion & effects switches it by hand (`northstar-lite-v1` = `1` off, `on` forced on).
+  - `ink-a.webp` is one opaque pre-baked picture that replaced four blended full-screen layers. `ink-b.webp` is no longer used by the theme.
+  - Launch moment: stars streak past after Begin, a constellation joins one star per spoken line, then the north star opens onto the app.
+  - Jarvis orb is a black pearl: leans toward a nearby mouse, its shine follows the cursor, stretches and leaves droplets when it moves fast.
+  - Software-rendering frame rate at 1920x1080, idle: about 40 to 59 on every page.
+
+- **1.0 went live on 2026-12-26.** The owner chose no countdown and asked for the launch-moment intro to be removed; both modules and their tests are deleted (they remain in git history). After sign-in: What's New once, then the Jarvis tour.

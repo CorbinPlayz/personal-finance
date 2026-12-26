@@ -9,7 +9,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const root = path.join(__dirname, '..'), ledgerKey = 'northstar-finance-v1:local';
-const assets = new Set(['index.html', 'vault-crypto.mjs', 'csv-export.mjs', 'split.mjs', 'portfolio.mjs', 'recurring.mjs', 'finance-graphs.mjs', 'financial-graphs-view.mjs', 'financial-graphs.css', 'stock-watchlist.mjs', 'stock-watchlist-view.mjs', 'stock-history.mjs', 'stock-chart-view.mjs', 'jarvis-tour.mjs', 'stock-watchlist.css']);
+const assets = new Set(['fx.mjs', 'index.html', 'vault-crypto.mjs', 'csv-export.mjs', 'split.mjs', 'portfolio.mjs', 'recurring.mjs', 'finance-graphs.mjs', 'financial-graphs-view.mjs', 'financial-graphs.css', 'stock-watchlist.mjs', 'stock-watchlist-view.mjs', 'stock-history.mjs', 'stock-chart-view.mjs', 'jarvis-tour.mjs', 'whats-new.mjs', 'friendly-errors.mjs', 'jarvis-voice.mjs', 'jarvis-orb.mjs', 'theme-1.css','ink-a.webp','ink-b.webp', 'demo-data.mjs', 'stock-watchlist.css']);
 const WORKER = 'https://northstar-finance-ai.camc-cf76.workers.dev/';
 const firebase = {
   'firebase-app.js': 'export function getApps(){return []} export function initializeApp(){return {}}',
@@ -37,7 +37,7 @@ const server = http.createServer((req, res) => {
   if (pathname === '/blank') return void res.end('<!doctype html><title>Setup</title>');
   const filename = pathname === '/personal-finance/' ? 'index.html' : pathname.replace('/personal-finance/', '');
   if (!pathname.startsWith('/personal-finance/') || !assets.has(filename)) return void res.writeHead(404).end('Not found');
-  res.writeHead(200, { 'Content-Type': filename.endsWith('.mjs') ? 'application/javascript' : filename.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.writeHead(200, { 'Content-Type': filename.endsWith('.webp') ? 'image/webp' : filename.endsWith('.mjs') ? 'application/javascript' : filename.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(fs.readFileSync(path.join(root, filename)));
 });
 
@@ -89,7 +89,7 @@ const fixture = {
       return route.abort();
     });
     await page.goto(base + '/blank');
-    await page.evaluate(({ ledgerKey, data }) => { localStorage.clear(); localStorage.setItem('northstar-welcome-seen-v1', '1'); localStorage.setItem(ledgerKey, JSON.stringify(data)); }, { ledgerKey, data });
+    await page.evaluate(({ ledgerKey, data }) => { localStorage.clear(); localStorage.setItem('northstar-launch-v1:alice', '1'); localStorage.setItem('northstar-welcome-seen-v1', '1'); ['Intro','Overview','Stocks','Goals'].forEach(k => localStorage.setItem('northstar-tour-v1:alice:' + k, '1')); localStorage.setItem(ledgerKey, JSON.stringify({ ...data, settings: { ...(data.settings || {}), whatsNew: data.settings?.whatsNew || { n: 99, at: Date.now() } } })); }, { ledgerKey, data });
     await page.goto(base + '/personal-finance/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => typeof window.NorthstarLedger === 'function' && window.NorthstarLedger() && window.__authCallback);
     if (!signedOut) await page.evaluate(async () => { window.__mockCloud = null; await window.__authCallback({ uid: 'alice', displayName: 'Synthetic user' }); window.__mockCurrentUser = { uid: 'alice', getIdToken: async () => 'test-token' }; });
@@ -124,7 +124,7 @@ const fixture = {
   });
   await check('desktop: the portfolio chart is read-only (wheel does nothing) but hovering reads a day', async () => {
     const before = await d.$eval('#pfChartBody .stk-line', el => el.getAttribute('d'));
-    const box = await d.locator('#pfChartBody .stk-plot').boundingBox();
+    await d.locator('#pfChartBody .stk-plot').scrollIntoViewIfNeeded(); const box = await d.locator('#pfChartBody .stk-plot').boundingBox();
     await d.mouse.move(box.x + box.width * 0.6, box.y + 100); await d.mouse.wheel(0, -600);
     assert.equal(await d.$eval('#pfChartBody .stk-line', el => el.getAttribute('d')), before);
     assert.equal(await d.$eval('#pfChartBody .stk-plot', el => getComputedStyle(el).touchAction), 'pan-y', 'page can still scroll by touch');
@@ -251,6 +251,15 @@ const fixture = {
   await check('phone: when history cannot load, the portfolio chart explains why and offers Try again', async () => {
     await down.waitForSelector('#pfChartBody [data-action="pf-chart-retry"]');
     assert.match(await down.innerText('#pfChartBody'), /No price history for FAIL|Stooq/);
+  });
+  const old = await open({ phone: false, data: { ...fixture, holdings: [{ id: 'o1', symbol: 'AAPL', shares: 12, buyPrice: 58.4, buyDate: '2019-03-11' }, { id: 'o2', symbol: 'MSFT', shares: 6, buyPrice: 142.1, buyDate: '2018-09-03' }, { id: 'o3', symbol: 'AAPL', shares: 2, buyPrice: 150, buyDate: '2024-03-01' }] } });
+  await check('desktop: stocks bought more than 5 years ago still chart without an error', async () => {
+    await old.waitForSelector('#pfChartBody svg'); const body = await old.innerText('#pfChartBody');
+    assert.doesNotMatch(body, /error|could not|No price history|Add a purchase date/i, body);
+    assert.match(await old.innerText('#pfChartBody'), /2 purchases were made before .*last 5 years/i);
+    await old.evaluate(() => document.querySelector('[data-action="stock-chart"][data-symbol="AAPL"]').click());
+    await old.waitForSelector('.stk-dialog .stk-plot svg'); assert.doesNotMatch(await old.innerText('.stk-dialog'), /error|could not load/i);
+    await old.evaluate(() => document.querySelector('.stk-close').click());
   });
   const empty = await open({ phone: false, data: { ...fixture, holdings: [] } });
   await check('desktop: with no purchases the chart area says how to get a chart', async () => {

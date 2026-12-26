@@ -34,7 +34,7 @@ function plan(id, overrides = {}) {
   return { id, name: id, price: 40, saved: 40, status: 'Purchased', priority: 'Medium', date: '2027-01-01', category: 'Shopping', accountId: 'checking', ...overrides };
 }
 function makeRenderContext(data, options = {}) {
-  const context = vm.createContext({ data, purchaseDetailId: options.detail || null, completedPurchaseQuery: options.query || '',
+  const context = vm.createContext({ data, purchaseDetailId: options.detail || null, completedPurchaseQuery: options.query || '', purchasedShown: 12, txShown: 60, txShownSig: '',
     getReminders: () => [], pageHeading: (title, action = '') => `<header>${title}${action}</header>`,
     emptyState: title => `<div class="empty-state">${title}</div>`, renderPurchaseCard: () => '<div>Purchase detail</div>',
     renderPurchaseGraph: graphViews.renderPurchaseGraph, renderPriceChecksGraph: graphViews.renderPriceChecksGraph });
@@ -81,8 +81,8 @@ test('deduplicates explicit links in both directions and uses the recorded expen
   assert.deepEqual(cards.map(card => attr(card, 'data-transaction-id')), ['linked-a', 'linked-b', 'unlinked']);
   assert.deepEqual(cards.map(card => attr(card, 'data-action')), ['open-purchase', 'open-purchase', 'edit-transaction']);
   assert.equal(attr(cards[0], 'data-id'), 'plan-a'); assert.match(cards[0].html, /\$70\.00/); assert.match(cards[0].html, /Purchased<\/span><strong>Nov 8, 2026/); assert.doesNotMatch(cards[0].html, /Jan 1, 2027/);
-  assert.match(markup, /PLANNED PURCHASE VALUE<\/span><strong>\$300\.00/);
-  assert.match(markup, /ALREADY SET ASIDE<\/span><strong>\$50\.00/);
+  assert.match(markup, /Planned purchase value<\/span><strong>\$300\.00/);
+  assert.match(markup, /Already set aside<\/span><strong>\$50\.00/);
   const detail = render(data, { detail: 'plan-a' });
   assert.match(detail, /Linked expense/); assert.match(detail, /data-action="edit-transaction" data-id="linked-a"/);
 });
@@ -127,7 +127,7 @@ test('a linked expense without a usable date never borrows the plan target date'
 
 test('malformed transaction dates do not break the overview or transaction month filters', () => {
   const data = makeData({ transactions: [expense('bad', 123), expense('good', '2026-11-08')] });
-  const ctx = vm.createContext({ data, query: '', txTypeFilter: 'All', txMonthFilter: 'All', monthNow: () => '2026-11', pageHeading: () => '', options: () => '', emptyState: () => '', renderRecurringPanel: () => '', roundMoney: n => Math.round(n * 100) / 100, money: n => String(n), esc: s => String(s), renderTransactionGraph: graphViews.renderTransactionGraph });
+  const ctx = vm.createContext({ data, query: '', txTypeFilter: 'All', txMonthFilter: 'All', txShown: 60, txShownSig: '', monthNow: () => '2026-11', pageHeading: () => '', options: () => '', emptyState: () => '', renderRecurringPanel: () => '', roundMoney: n => Math.round(n * 100) / 100, money: n => String(n), esc: s => String(s), renderTransactionGraph: graphViews.renderTransactionGraph });
   vm.runInContext(helpers + '\n' + sourceLine('function thisMonthTx(') + '\n' + section('function renderTransactions(', '\nfunction renderAccountBalanceBreakdown('), ctx);
   assert.deepEqual(Array.from(ctx.thisMonthTx('Expense'), t => t.id), ['good']);
   assert.match(ctx.renderTransactions(), /No date/);
