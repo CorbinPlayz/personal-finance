@@ -647,3 +647,17 @@ html body .priority-group-high h2::after,html body .priority-group-medium h2::af
 html body .settings-layout .setting-action{flex-wrap:wrap}html body .settings-layout .setting-action>div:first-child{flex:1 1 220px}
 html body .login-gate .login-fine{text-transform:none;letter-spacing:0;font-size:13px;color:rgba(255,255,255,.66)}
 html body .login-gate .welcome-art{scale:1.35}
+
+/* ---------- 1.0 countdown ---------- */
+html.ns-hold .login-gate .login-card{opacity:0}
+html.ns-counting,html.ns-counting body{overflow:hidden!important}
+.nscount{position:fixed;inset:0;z-index:100010;background:#000;color:#fff}
+.nscount canvas{position:absolute;inset:0;width:100%;height:100%}
+.nscount-in{position:absolute;left:0;right:0;top:48%;padding:0 20px;text-align:center;transition:opacity .4s ease}
+html body .nscount h1{margin:0;font:300 clamp(20px,3.4vw,34px)/1.2 Manrope,sans-serif;letter-spacing:-.025em;text-shadow:none}
+.nscount-time{display:flex;justify-content:center;font:200 clamp(104px,23vw,290px)/1 Manrope,sans-serif;letter-spacing:-.05em;margin:.02em 0 .06em}
+.nscount-time span{display:inline-block;width:.62em;text-align:center}
+.nscount-time .colon{width:.26em}
+.nscount.last .nscount-time{font-weight:300}
+.nscount p{margin:0;font-size:16px;color:rgba(255,255,255,.72)}
+.nscount.done .nscount-in{opacity:0}
