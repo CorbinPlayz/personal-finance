@@ -9,7 +9,7 @@ const DAY = 86400000;
 /* Newest first. n counts up by one per release. Add a new entry on top for each update. */
 export const RELEASES = [
   {
-    n: 3, version: '1.0', major: true, date: '',
+    n: 3, version: '1.0', major: true, date: '2026-12-26',
     title: 'Northstar 1.0',
     summary: 'A new look, a voice for Jarvis and a calmer way to see where your money is headed.',
     items: [
@@ -18,8 +18,7 @@ export const RELEASES = [
       { h: 'Moments worth a pause', t: 'Pages wash in like a drop of ink, your balance rolls into place, and a finished goal draws its own star. Turn motion off any time in Settings.' },
       { h: 'Jarvis speaks', t: 'One natural voice walks you through each part of the app. Jarvis also lives in a squishy orb that comments on your progress and pops up when you hit a goal. Switch it to quiet mode any time.' },
       { h: 'A short guided tour for every section', t: 'About 30 seconds each, once. Replay them from Settings.' },
-      { h: 'Your launch moment', t: 'A calm intro about finding your Northstar plays the first time you sign in.' },
-      { h: 'Safer and tidier', t: 'Sign-in is required, everything is saved to your account, version history lets you go back a day, and you can delete your account from Settings.' },
+      { h: 'Safer and tidier', t: 'Sign-in is required, everything is saved to your account, and you can delete your account from Settings.' },
       { h: 'Money split inside Add transaction', t: 'Choose whether new income is split across your accounts right in the form.' },
     ],
   },
@@ -54,7 +53,7 @@ export function validSeen(s) {
 }
 
 /* Decide what to show. seen = saved { n, at } or null. isNewPerson = signed up after this feature
-   with no data yet: they get the launch moment instead, so nothing here. */
+   with no data yet: they get the Jarvis tour instead, so nothing here. */
 export function pickNotes({ releases = RELEASES, seen, now = Date.now(), isNewPerson = false, frequentDays = FREQUENT_DAYS } = {}) {
   const latest = latestRelease(releases);
   let s = validSeen(seen);

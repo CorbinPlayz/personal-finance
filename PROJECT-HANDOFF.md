@@ -652,7 +652,7 @@ Recent work includes local Jarvis review-before-save drafts (PR #12), the compac
 
 ## 1.0 build on `test-branch` (Groups 4 to 7)
 
-Everything below lives on the git branch `test-branch` and is published only to the hidden page `/test-branch/` on main (copy the root files into `test-branch/` via a worktree PR; `README.md` there is separate). Nothing is on the live site until the owner says "launch".
+Everything below lives on the git branch `test-branch` and is published only to the hidden page `/test-branch/` on main (copy the root files into `test-branch/` via a worktree PR; `README.md` there is separate). Live since 2026-12-26.
 
 - **Tours (Group 4):** `jarvis-tour.mjs`. The page is locked during a tour; desktop and iPad zoom in on the target, iPhone does not.
 - **Orb (Group 4):** `jarvis-orb.mjs`. Living squishy orb, progress comments, goal pop-ups, quiet mode.
@@ -671,7 +671,4 @@ Everything below lives on the git branch `test-branch` and is published only to 
   - Jarvis orb is a black pearl: leans toward a nearby mouse, its shine follows the cursor, stretches and leaves droplets when it moves fast.
   - Software-rendering frame rate at 1920x1080, idle: about 40 to 59 on every page.
 
-### Countdown and launch steps (Group 8)
-- `launch-countdown.mjs` reads `launch.json` (`{"launchAt":"<ISO UTC>"}`) next to `index.html`. No file, a bad file, no network, or a time over 30 minutes away = the app simply opens. Time comes from the server's `Date` header. At zero it reloads to `?launched=…` and the launch moment plays for everyone who waited.
-- Test page only: add `?countdown` (3 minutes) or `?countdown=20` to the address.
-- **To launch (only after the owner types "launch"):** set the `date` of the 1.0 entry in `whats-new.mjs`; copy the root files from `test-branch` to main's root together with `launch.json`, `launchAt` = merge time + 3 minutes + about 90 seconds for GitHub Pages to deploy (the clock holds at 3:00 until then). Tabs already open on the old site do not know about the countdown and need a reload.
+- **1.0 went live on 2026-12-26.** The owner chose no countdown and asked for the launch-moment intro to be removed; both modules and their tests are deleted (they remain in git history). After sign-in: What's New once, then the Jarvis tour.
