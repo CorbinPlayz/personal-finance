@@ -76,7 +76,14 @@ export function createOrb(env) {
   let orb = null, bubble = null, raf = 0, last = 0, t0 = 0, hideTimer = 0, lastShown = 0;
   const sq = { x: 0, v: 0, t: 0 };
   const roam = { x: 0, y: 0, tx: 0, ty: 0, next: 0 };
-  let lean = { x: 0, y: 0 }, pointer = null;
+  let lean = { x: 0, y: 0 }, trail = [];
+  /* He notices the mouse: drawn toward it when it is near, and his shine follows it. */
+  const pull = { x: 0, y: 0, tx: 0, ty: 0, gx: -4, gy: -3, tgx: -4, tgy: -3 };
+  function notice(e) {
+    if (!orb || e.pointerType === 'touch' || reduce()) return;
+    const vw = win.innerWidth, vh = win.innerHeight, dx = e.clientX - (vw - 45), dy = e.clientY - (vh - 122), d = Math.hypot(dx, dy) || 1, near = Math.max(0, 1 - d / 320);
+    pull.tx = dx / d * 26 * near; pull.ty = dy / d * 26 * near; pull.tgx = dx / d * 9; pull.tgy = dy / d * 8;
+  }
 
   function apply(now) {
     if (!orb) return;
@@ -84,7 +91,15 @@ export function createOrb(env) {
     const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000)); last = now;
     stepSpring(sq, dt);
     roam.x += (roam.tx - roam.x) * Math.min(1, dt * 0.9); roam.y += (roam.ty - roam.y) * Math.min(1, dt * 0.9);
-    const ox = f.x + roam.x + lean.x, oy = f.y + roam.y + lean.y, s = squishScale(reduce() ? sq.x * 0.3 : sq.x);
+    const soft = Math.min(1, dt * 6), was = apply.p || { x: 0, y: 0 };
+    pull.x += (pull.tx - pull.x) * soft; pull.y += (pull.ty - pull.y) * soft; pull.gx += (pull.tgx - pull.gx) * soft; pull.gy += (pull.tgy - pull.gy) * soft;
+    const ox = f.x + roam.x + lean.x + pull.x, oy = f.y + roam.y + lean.y + pull.y, s = squishScale(reduce() ? sq.x * 0.3 : sq.x);
+    /* moving fast pulls him long in that direction, like a drop */
+    const rush = reduce() ? { x: 0, y: 0 } : { x: Math.min(0.16, Math.abs(ox - was.x) / dt / 1500), y: Math.min(0.16, Math.abs(oy - was.y) / dt / 1500) };
+    s.sx += rush.x - rush.y * 0.6; s.sy += rush.y - rush.x * 0.6; apply.p = { x: ox, y: oy };
+    const shine = Math.round(pull.gx) + 'px ' + Math.round(pull.gy) + 'px'; if (shine !== apply.shine) { apply.shine = shine; orb.style.setProperty('--gx', shine.split(' ')[0]); orb.style.setProperty('--gy', shine.split(' ')[1]); }
+    let ax = ox, ay = oy;
+    for (const b of trail) { b.x += (ax - b.x) * Math.min(1, dt * b.k); b.y += (ay - b.y) * Math.min(1, dt * b.k); ax = b.x; ay = b.y; const gap = Math.hypot(b.x - ox, b.y - oy); const o = gap > 9 ? Math.min(1, (gap - 9) / 12) : 0; if (o || b.o) { b.el.style.opacity = o.toFixed(2); b.el.style.translate = b.x.toFixed(1) + 'px ' + b.y.toFixed(1) + 'px'; } b.o = o; }
     orb.style.translate = ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px';
     orb.style.scale = s.sx.toFixed(3) + ' ' + s.sy.toFixed(3);
     if (bubble && bubble.classList.contains('show')) bubble.style.translate = ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px';
@@ -93,7 +108,8 @@ export function createOrb(env) {
       roam.next = now + 22000 + Math.random() * 20000;
     }
   }
-  function loop(now) { apply(now); raf = win.requestAnimationFrame(loop); }
+  /* When he is only drifting, half the frames look the same and cost half as much. */
+  function loop(now) { const calm = isSettled(sq) && Math.abs(pull.tx - pull.x) + Math.abs(pull.ty - pull.y) < 0.5; if (!calm || now - last > 28) apply(now); raf = win.requestAnimationFrame(loop); }
   function start() { if (!raf && !doc.hidden) { t0 = last = win.performance.now(); roam.next = t0 + 15000; raf = win.requestAnimationFrame(loop); } }
   function halt() { if (raf) { win.cancelAnimationFrame(raf); raf = 0; } }
 
@@ -142,6 +158,8 @@ export function createOrb(env) {
 
   function attach(el) {
     orb = el; start();
+    trail = [[34, 9], [18, 6]].map(([size, k]) => { const b = doc.createElement('div'); b.className = 'nsj-trail'; b.setAttribute('aria-hidden', 'true'); const r = el.getBoundingClientRect(); b.style.cssText = `width:${size}px;height:${size}px;left:${Math.round(r.left + (r.width - size) / 2)}px;top:auto;right:auto;bottom:${Math.round(win.innerHeight - r.bottom + (r.height - size) / 2)}px`; doc.body.appendChild(b); return { el: b, k, x: 0, y: 0, o: 0 }; });
+    doc.addEventListener('pointermove', notice, { passive: true });
     el.addEventListener('pointerdown', () => { sq.t = 0.95; });
     for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(ev, () => { sq.t = 0; });
     el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); lean = { x: Math.max(-4, Math.min(4, (e.clientX - (r.left + r.width / 2)) / 8)), y: Math.max(-4, Math.min(4, (e.clientY - (r.top + r.height / 2)) / 8)) }; });

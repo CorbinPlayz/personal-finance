@@ -81,8 +81,8 @@ test('deduplicates explicit links in both directions and uses the recorded expen
   assert.deepEqual(cards.map(card => attr(card, 'data-transaction-id')), ['linked-a', 'linked-b', 'unlinked']);
   assert.deepEqual(cards.map(card => attr(card, 'data-action')), ['open-purchase', 'open-purchase', 'edit-transaction']);
   assert.equal(attr(cards[0], 'data-id'), 'plan-a'); assert.match(cards[0].html, /\$70\.00/); assert.match(cards[0].html, /Purchased<\/span><strong>Nov 8, 2026/); assert.doesNotMatch(cards[0].html, /Jan 1, 2027/);
-  assert.match(markup, /PLANNED PURCHASE VALUE<\/span><strong>\$300\.00/);
-  assert.match(markup, /ALREADY SET ASIDE<\/span><strong>\$50\.00/);
+  assert.match(markup, /Planned purchase value<\/span><strong>\$300\.00/);
+  assert.match(markup, /Already set aside<\/span><strong>\$50\.00/);
   const detail = render(data, { detail: 'plan-a' });
   assert.match(detail, /Linked expense/); assert.match(detail, /data-action="edit-transaction" data-id="linked-a"/);
 });

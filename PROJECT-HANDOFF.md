@@ -662,4 +662,11 @@ Everything below lives on the git branch `test-branch` and is published only to 
 - **Install, legal, errors (Group 7):** `manifest.webmanifest`, `sw.js` (caches nothing on purpose), icons, `privacy.html`, `terms.html` (plain-language, not legal advice, no contact email yet), `friendly-errors.mjs` for sign-in and account messages. Settings → Install Northstar.
 - **Account (Group 2 gaps):** delete account (two confirms, Google re-confirm, then deletes the Firestore doc and the user) and version history (daily snapshots in `users/{uid}/versions`, newest 10 kept). The rule for `versions/{day}` is in `firestore.rules` and must be PUBLISHED in Firebase Console before version history works.
 - **Static test servers:** each `tests/*-browser.cjs` serves a fixed asset list. Add any new root file to those lists, and to the published `test-branch/` folder.
-- **Still to do:** a full walkthrough by the owner, then the 24-hour universal countdown (Group 8), built last. Unverified on real devices: voice, sounds, iPhone Safari install.
+- **Still to do:** a full walkthrough by the owner, then the 3-minute universal countdown (Group 8, changed from 24 hours), built last. Unverified on real devices: voice, sounds, iPhone Safari install.
+
+- **Big design pass (after Group 7):** `fx.mjs` is the whole motion layer (decoration only, never touches money data): live liquid ink on a small canvas, cursor light and ring, leaning primary buttons, tilting cards with an edge light, magnifying dock, bar-chart read-out, ink-drop page change (View Transitions from the click point), rolling balance digits, settling headlines, goal constellation. One frame loop that sleeps when idle.
+  - Off under `html.ns-lite` and reduced motion. On slow computers extras leave one at a time (`setTier` in `fx.mjs`: 1 light, 2 ink and edge, 3 tilt and ring; remembered per visit in sessionStorage `northstar-fx-tier`). `autoLite` now needs two slow readings in a row, and Settings → Motion & effects switches it by hand (`northstar-lite-v1` = `1` off, `on` forced on).
+  - `ink-a.webp` is one opaque pre-baked picture that replaced four blended full-screen layers. `ink-b.webp` is no longer used by the theme.
+  - Launch moment: stars streak past after Begin, a constellation joins one star per spoken line, then the north star opens onto the app.
+  - Jarvis orb is a black pearl: leans toward a nearby mouse, its shine follows the cursor, stretches and leaves droplets when it moves fast.
+  - Software-rendering frame rate at 1920x1080, idle: about 40 to 59 on every page.

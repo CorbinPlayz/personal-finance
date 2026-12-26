@@ -19,7 +19,7 @@ test('the service worker caches nothing so launch reloads never serve stale code
 });
 test('Settings can install the app and the login screen links privacy and terms', () => {
   assert.match(html, /data-action="install-app"/); assert.match(html, /case'install-app':installNorthstar\(\)/); assert.match(html, /beforeinstallprompt/);
-  assert.match(html, /<a href="privacy\.html">PRIVACY<\/a> · <a href="terms\.html">TERMS<\/a>/);
+  assert.match(html, /<a href="privacy\.html">Privacy<\/a> · <a href="terms\.html">Terms<\/a>/);
   assert.match(html, /href="privacy\.html">Privacy<\/a>/);
 });
 test('privacy and terms are plain-language, honest about Jarvis, and link back', () => {
