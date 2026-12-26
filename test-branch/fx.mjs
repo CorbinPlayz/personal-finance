@@ -126,7 +126,7 @@ export function createFx({ doc, win }) {
   const reduced = () => mq('(prefers-reduced-motion: reduce)');
   const on = () => !reduced() && !root.classList.contains('ns-lite');
   const fine = () => mq('(hover:hover) and (pointer:fine)');
-  const covered = () => !!doc.querySelector('.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour,.nsx-scrim.open');
+  const covered = () => !!doc.querySelector('.modal-backdrop,.confirm-backdrop,.launch-moment,.nscount,.wn-backdrop,.nstour,.nsx-scrim.open');
   const gated = () => root.classList.contains('northstar-gated');
   const make = (cls, tag = 'div') => { const el = doc.createElement(tag); el.className = cls; el.setAttribute('aria-hidden', 'true'); return el; };
 
