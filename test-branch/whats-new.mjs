@@ -13,7 +13,9 @@ export const RELEASES = [
     title: 'Northstar 1.0',
     summary: 'A new look, a voice for Jarvis and a calmer way to see where your money is headed.',
     items: [
-      { h: 'A new black-and-white look', t: 'Slow flowing ink, a clean hero card and tables that are easy to read on every screen.' },
+      { h: 'A new black-and-white look', t: 'Glossy ink, a clean hero card and tables that are easy to read on every screen.' },
+      { h: 'Ink that follows you', t: 'Move the mouse and liquid ink swirls behind it. Click to drop some in. Cards tilt, the dock swells, and charts show exact numbers as you point at them.' },
+      { h: 'Moments worth a pause', t: 'Pages wash in like a drop of ink, your balance rolls into place, and a finished goal draws its own star. Turn motion off any time in Settings.' },
       { h: 'Jarvis speaks', t: 'One natural voice walks you through each part of the app. Jarvis also lives in a squishy orb that comments on your progress and pops up when you hit a goal. Switch it to quiet mode any time.' },
       { h: 'A short guided tour for every section', t: 'About 30 seconds each, once. Replay them from Settings.' },
       { h: 'Your launch moment', t: 'A calm intro about finding your Northstar plays the first time you sign in.' },
