@@ -30,10 +30,13 @@ export function createLaunch(env) {
     const still = reduced();
     let w = 0, h = 0, t0 = 0;
     const stars = Array.from({ length: 150 }, (_, i) => ({ x: ((i * 7919) % 1000) / 1000, y: ((i * 104729) % 1000) / 1000, r: 0.4 + ((i * 31) % 10) / 9, s: 0.00002 + ((i * 17) % 10) / 400000, p: i }));
-    const fit = () => { const d = Math.min(win.devicePixelRatio || 1, 2); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * d; canvas.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+    const fit = () => { const d = Math.min(win.devicePixelRatio || 1, 1.25); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * d; canvas.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
     fit();
+    let last = 0;
     const frame = now => {
       if (!root) return;
+      if (now - last < 32) { if (!still) raf = win.requestAnimationFrame(frame); return; }
+      last = now;
       if (!t0) t0 = now;
       const t = now - t0, rise = Math.min(1, Math.max(0, (t - 1500) / 9000));
       ctx.clearRect(0, 0, w, h);
