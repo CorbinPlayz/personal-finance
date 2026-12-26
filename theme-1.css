@@ -1,0 +1,639 @@
+/* ============================================================
+   NORTHSTAR 1.0 — "Black vinyl" design layer
+   Black and white only. Ink swirled in glossy black, quiet grooves,
+   hairline borders, large calm type. Loaded last so it wins.
+   ============================================================ */
+:root{
+  --ink:#f5f5f6;
+  --paper:#0c0c0e;
+  --canvas:#050506;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.16);
+  --text:#f2f2f3;
+  --text-2:#a3a3a8;
+  --text-3:#6f6f75;
+  --muted:#a3a3a8;
+  --border:rgba(255,255,255,.08);
+  --navy:#f5f5f6;
+  --accent:#ffffff;
+  --green:#8fd6ab;
+  --red:#f0897d;
+  --orange:#a3a3a8;
+  --purple:#a3a3a8;
+  --danger:#f0897d;
+  --danger-soft:rgba(240,137,125,.08);
+  --glass:rgba(14,14,16,.72);
+  --glass-solid:rgba(10,10,12,.94);
+  --glass-line:rgba(255,255,255,.09);
+  --shadow-card:0 1px 0 rgba(255,255,255,.04) inset;
+  --shadow-lift:0 24px 60px rgba(0,0,0,.55);
+  --r-card:18px;
+  --r-ctl:12px;
+  color-scheme:dark;
+}
+html,html body{background:#050506!important;color:var(--text)}
+::selection{background:#fff;color:#000}
+*{scrollbar-color:#2a2a2e transparent}
+::-webkit-scrollbar-thumb{background:#2a2a2e;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:#3d3d42;background-clip:content-box}
+
+/* ---------- background: ink in black vinyl ----------
+   One opaque, pre-baked picture (both ink layers plus the dark edges). Four see-through full-screen layers
+   used to be blended every frame; one is far cheaper and looks the same. */
+.nsx-ambient,.nsx-ink-wash{display:none!important}
+body::before{
+  content:"";position:fixed;inset:-6%;z-index:0;pointer-events:none;
+  background:url("ink-a.webp?v=4") center/cover no-repeat;
+  will-change:transform;
+  transform:translate3d(calc(var(--ink-x,0)*1%),calc(var(--ink-y,0)*1%),0);
+}
+.nsx-ink{display:none!important}
+@keyframes ns1Flow{from{transform:translate3d(-3%,1.5%,0)}to{transform:translate3d(3%,-1.5%,0)}}
+@keyframes ns1FlowBack{from{transform:translate3d(3%,-1%,0)}to{transform:translate3d(-3%,1%,0)}}
+@keyframes ns1Spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after,html::before{animation:none}}
+.app-shell{position:relative;z-index:2}
+
+/* ---------- shell ---------- */
+.topbar{background:rgba(5,5,6,.72)!important;border-bottom:1px solid var(--line)!important;-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);box-shadow:none!important}
+.breadcrumb,.breadcrumb strong{color:var(--text-2)}
+.breadcrumb strong{color:var(--text)}
+.sync-state{color:var(--text-3)}
+.avatar{background:#17171a;color:#fff;border:1px solid var(--line-strong)}
+.icon-btn{color:var(--text-2)}.icon-btn:hover{background:rgba(255,255,255,.07);color:#fff}
+
+/* ---------- type ---------- */
+.eyebrow,.page-kicker,.kicker{color:var(--text-3);letter-spacing:.16em}
+h1,h2,h3,h4,.panel-head h2,.metric-value,.page-title{color:#fff}
+.page-head h1,.content h1{font-weight:700;letter-spacing:-.035em}
+p,.muted,.subtle,.metric-note,.panel-head p{color:var(--text-2)}
+a{color:#fff;text-decoration-color:rgba(255,255,255,.3)}
+strong{color:#fff}
+
+/* ---------- surfaces ---------- */
+.panel,.metric-card,.card,.stock-row,.account-card,.account-balance-tile,.goal-card,.purchase-card,.budget-card,.tx-row,.settings-card,.pf-panel,.portfolio-panel,.nsj-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018)) , #0b0b0d!important;
+  background-blend-mode:normal;
+  border:1px solid var(--line)!important;
+  border-radius:var(--r-card)!important;
+  box-shadow:var(--shadow-card),0 18px 44px rgba(0,0,0,.35)!important;
+  color:var(--text);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.panel:hover,.metric-card:hover{border-color:var(--line-strong)!important}
+.metric-icon,.welcome-icon,.account-balance-tile-icon{background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid var(--line)}
+.metric-value{letter-spacing:-.04em}
+hr,.rule,.divider{border-color:var(--line)!important;background:var(--line)}
+
+/* ---------- controls ---------- */
+.primary-btn{background:#fff!important;color:#050506!important;border:1px solid #fff!important;box-shadow:0 10px 30px rgba(255,255,255,.12)!important;font-weight:650}
+.primary-btn:hover{background:#e9e9ea!important}
+.secondary-btn,.action-btn,.bought-btn{background:rgba(255,255,255,.04)!important;color:#fff!important;border:1px solid var(--line-strong)!important}
+.secondary-btn:hover,.action-btn:hover,.bought-btn:hover{background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.28)!important}
+.text-btn{color:#fff}
+.danger-btn,.btn-danger{color:var(--red)!important;border-color:rgba(240,137,125,.35)!important;background:rgba(240,137,125,.06)!important}
+input,select,textarea{background:rgba(255,255,255,.04)!important;color:#fff!important;border:1px solid var(--line-strong)!important;border-radius:var(--r-ctl)!important}
+input::placeholder,textarea::placeholder{color:var(--text-3)}
+input:focus,select:focus,textarea:focus{border-color:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.12)!important;outline:none}
+select option{background:#101012;color:#fff}
+label,.field-label{color:var(--text-2)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* ---------- dock ---------- */
+.mobile-dock,.nsx-dock,.dock{background:rgba(14,14,16,.78)!important;border:1px solid var(--line-strong)!important;box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)!important;-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3)}
+.dock-item{color:var(--text-3)}
+.dock-item:hover{color:#fff}
+.dock-item.active,.dock-item[aria-current="page"]{background:#fff!important;color:#050506!important;box-shadow:0 6px 22px rgba(255,255,255,.18)!important}
+
+/* ---------- lists, tables, chips ---------- */
+table,th,td{border-color:var(--line)!important}
+th{color:var(--text-3)}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.chip,.pill,.badge,.status-pill,.sync-pill{background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid var(--line)!important}
+.progress,.progress-track,.account-balance-meter,.bar-track{background:rgba(255,255,255,.08)!important}
+.progress-fill,.account-balance-fill.available{background:#fff!important}
+.account-balance-fill.purchase-allocated{background:#6f6f75!important}
+.chart-grid line,.axis line{stroke:rgba(255,255,255,.08)}
+text{fill:var(--text-2)}
+
+/* ---------- modal & toast ---------- */
+.modal,.dialog,.confirm-dialog{background:#0c0c0e!important;color:#fff;border:1px solid var(--line-strong)!important;border-radius:22px!important;box-shadow:0 40px 100px rgba(0,0,0,.7)!important}
+.modal-backdrop{background:rgba(0,0,0,.66)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* ---------- Jarvis orb ---------- */
+.nsj-orb{background:radial-gradient(circle at 30% 25%,#5a5a60,#0d0d0f 70%)!important;border:1px solid var(--line-strong)!important;box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04)!important}
+.nsj-panel{background:#0c0c0e!important;color:#fff;border:1px solid var(--line-strong)!important}
+
+/* ---------- component pass: everything that was still light ---------- */
+html body .metric-icon,html body .metric-icon.blue,html body .metric-icon.green,html body .metric-icon.orange,html body .metric-icon.purple,html body .metric-icon.red{background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid var(--line)!important}
+html body .welcome-strip,html body .disclaimer,html body .privacy-note,html body .stock-disclosure,html body .recurring-summary,html body .purchase-sort-note,html body .stock-list-meta,html body .stock-save-status{background:rgba(255,255,255,.035)!important;border:1px solid var(--line)!important;color:var(--text-2)!important;box-shadow:none!important}
+html body .welcome-strip strong,html body .disclaimer strong{color:#fff}
+html body .ns-graph{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),#0b0b0d!important;border:1px solid var(--line)!important;border-radius:var(--r-card)!important;color:var(--text)!important;box-shadow:0 18px 44px rgba(0,0,0,.35)!important}
+html body .ns-graph h2,html body .ns-graph strong{color:#fff!important}
+html body .ns-graph p,html body .ns-graph span,html body .ns-graph small,html body .ns-graph caption{color:var(--text-2)}
+html body .ns-graph-kicker{color:var(--text-3)!important}
+html body .ns-graph-kicker i{background:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.12)!important}
+html body .ns-graph-tag,html body .ns-mix-item,html body .ns-goal-orbit,html body .ns-graph-empty{background:rgba(255,255,255,.04)!important;border:1px solid var(--line)!important;color:#fff!important}
+html body .ns-graph-empty-icon{background:rgba(255,255,255,.07)!important;border-color:var(--line)!important;color:#fff!important}
+html body .ns-flow-plot{border-color:rgba(255,255,255,.08)!important;background:linear-gradient(to bottom,transparent calc(50% - .5px),rgba(255,255,255,.07) 50%,transparent calc(50% + .5px))!important}
+html body .ns-flow-bar.is-in,html body .ns-mix-track .is-in{background:linear-gradient(180deg,#e9e9ea,#9a9aa0)!important;box-shadow:0 0 18px rgba(255,255,255,.12)!important}
+html body .ns-flow-bar.is-out{background:linear-gradient(180deg,#5a5a60,#2a2a2e)!important;box-shadow:none!important}
+html body .ns-flow-bar.is-a{background:linear-gradient(180deg,#ddd,#888)!important}
+html body .ns-flow-bar.is-b{background:linear-gradient(180deg,#666,#333)!important}
+html body .ns-mix-track,html body .ns-list-track{background:rgba(255,255,255,.08)!important}
+html body .ns-list-fill{background:linear-gradient(90deg,#8e8e94,#f2f2f3)!important}
+html body .ns-list-fill.is-over{background:linear-gradient(90deg,#8f3a30,#f0897d)!important}
+html body .ns-legend-dot{background:var(--dot,#bbb)}
+html body .ns-scenario-controls input,html body .ns-scenario-controls select{background:rgba(255,255,255,.04)!important;border-color:var(--line-strong)!important;color:#fff!important}
+html body .ns-graph svg text{fill:#a3a3a8}
+html body .ns-graph svg line,html body .ns-graph svg path.grid{stroke:rgba(255,255,255,.1)}
+html body .ns-graph table,html body .ns-graph th,html body .ns-graph td{color:var(--text-2)!important;border-color:var(--line)!important;background:transparent!important}
+html body .purchase-tile,html body .add-account-card,html body .stock-list-panel,html body .search-box,html body .purchase-completed-search{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),#0b0b0d!important;border:1px solid var(--line)!important;color:#fff!important;box-shadow:none!important}
+html body .purchase-tile h3{color:#fff!important}
+html body .purchase-tile-open,html body .purchase-group-count{background:rgba(255,255,255,.08)!important;border-color:var(--line)!important;color:#fff!important}
+html body .purchase-tile-meta{border-top-color:var(--line)!important}
+html body .stk-btn,html body .stock-heading-tag{background:rgba(255,255,255,.05)!important;border:1px solid var(--line-strong)!important;color:#fff!important}
+html body .stock-row{background:rgba(255,255,255,.025)!important}
+html body .stock-row+.stock-row{border-top:1px solid var(--line)!important}
+html body th{background:transparent!important}
+html body div.welcome-strip,html body .page-footer{color:var(--text-2)}
+html body .nsj-mini.primary{background:#fff!important;color:#050506!important}
+
+html body h1,html body .page-title,html body .content h1{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+html body .metric-top>.metric-icon{background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid var(--line)!important}
+html body .metric-top>.metric-icon svg{color:#fff!important;stroke:#fff}
+html body .stock-hero,html body .stock-intro,html body .guide-hero,html body [class*="hero"]:not(.welcome-hero):not(.welcome-art){background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),#0b0b0d!important;border:1px solid var(--line)!important;color:#fff!important}
+html body [class*="hero"] h2,html body [class*="hero"] strong{color:#fff!important}
+html body .content{padding-bottom:140px}
+
+html body .goal-card h3,html body .goal-card .goal-numbers strong,html body .goal-card .goal-numbers,html body .account-card h3,html body .budget-card h3,html body .tx-row strong,html body article h3,html body article strong{color:#fff!important}
+html body .goal-card .muted,html body .goal-card .goal-numbers span{color:var(--text-2)!important}
+html body .goal-icon,html body .account-icon,html body .purchase-icon{background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid var(--line)!important}
+html body .goal-progress-track{background:rgba(255,255,255,.1)!important}
+html body .goal-progress-fill,html body .progress-fill{background:linear-gradient(90deg,#8e8e94,#fff)!important}
+html body .goal-progress-marker{background:#fff!important;border-color:#050506!important}
+html body td,html body td *:not(button):not(.chip):not(.pill){color:var(--text)}
+html body td .muted,html body td small{color:var(--text-2)}
+html body .content strong,html body .panel strong,html body article strong{color:#fff}
+html body .purchase-complete-label{background:rgba(255,255,255,.08)!important;color:#fff!important}
+html body .tx-amount.income,html body .amount.income,html body .income-amt{color:#8fd6ab!important}
+html body .tx-amount.expense,html body .amount.expense{color:#f2f2f3!important}
+html body .tx-icon,html body .mini-account-icon,html body .upcoming-icon,html body .tx-icon.income,html body .tx-icon.expense,html body .tx-icon.transfer{background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid var(--line)}
+html body .recurring-item,html body .tx-row,html body .list-row,html body li{border-color:var(--line)!important}
+html body .recurring-item{border-bottom:1px solid var(--line)!important}
+html body .recurring-summary b,html body .recurring-summary strong,html body .recurring-summary span{color:var(--text-2)!important}
+html body .ns-mix-track>.is-out{background:#6f6f75!important}
+html body .ns-mix-track>.is-in{background:#f2f2f3!important}
+html body .ns-mix-track>.is-transfer{background:#3d3d42!important}
+html body .money-in,html body .pos,html body .amount-in{color:#8fd6ab!important}
+
+.preview-ribbon{position:fixed;z-index:100001;left:50%;bottom:6px;transform:translateX(-50%);padding:4px 12px;border-radius:99px;background:#fff;color:#050506;font:700 9px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.14em;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+@media(max-width:600px){.preview-ribbon{bottom:auto;top:4px}}
+
+/* Settings → Your data → Advanced (file backups, diagnostics, danger zone) */
+html body .settings-advanced{margin-top:18px;border-top:1px solid rgba(255,255,255,.10);padding-top:6px}
+html body .settings-advanced>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 0;font-weight:600;color:rgba(255,255,255,.72);font-size:13px;letter-spacing:.02em}
+html body .settings-advanced>summary::-webkit-details-marker{display:none}
+html body .settings-advanced>summary::after{content:"+";margin-left:auto;font-weight:400;font-size:18px;opacity:.6}
+html body .settings-advanced[open]>summary::after{content:"–"}
+html body .settings-advanced-body{display:grid;gap:18px;padding-top:6px}
+html body .settings-advanced-body>.panel{margin:0;box-shadow:none;background:rgba(255,255,255,.03)}
+html body .settings-advanced-group h3{margin:0 0 4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:600}
+
+/* Record mix (Settings) on the dark theme */
+html body .ns-data-composition{border-top-color:rgba(255,255,255,.10)}
+html body .ns-data-head h3{color:#fff}
+html body .ns-data-head p,html body .ns-data-empty{color:rgba(255,255,255,.55)}
+html body .ns-data-composition .data-counts>*{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.10)!important;color:#fff!important;box-shadow:none!important}
+html body .ns-data-composition .data-counts strong,html body .ns-data-composition .data-counts b{color:#fff!important}
+html body .ns-data-composition .data-counts span{color:rgba(255,255,255,.65)!important}
+html body .ns-mix-track{background:rgba(255,255,255,.08)!important}
+
+/* ---------- Overview hero ---------- */
+html body .ns-lead{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end;padding:36px 38px;margin:0 0 20px;border-radius:30px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 60%),rgba(8,8,10,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+html body .ns-lead::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,rgba(255,255,255,.08) 0 1px,transparent 1px 7px);-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);mask-image:radial-gradient(circle,#000 20%,transparent 70%)}
+html body .ns-lead-main{display:grid;gap:8px;position:relative;z-index:1}
+html body .ns-lead-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:600}
+html body .ns-lead-value{font-size:clamp(44px,7vw,84px);line-height:1;letter-spacing:-.045em;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+html body .ns-lead-net{font-size:15px;font-weight:600;color:#fff}
+html body .ns-lead-net.down{color:rgba(255,255,255,.7)}
+html body .ns-lead .metric-note{color:rgba(255,255,255,.5)}
+html body .ns-lead-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative;z-index:1;border-left:1px solid rgba(255,255,255,.12)}
+html body .ns-lead-stats>div{display:grid;gap:6px;padding:4px 0 4px 20px}
+html body .ns-lead-stats span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:600}
+html body .ns-lead-stats strong{font-size:clamp(18px,2.2vw,26px);letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+@media(max-width:820px){html body .ns-lead{grid-template-columns:1fr;padding:26px 22px;gap:22px}html body .ns-lead-stats{border-left:0;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}html body .ns-lead-stats>div{padding-left:0}}
+
+/* ---------- Money split: compact accordion ---------- */
+html body .split-details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body .split-details>summary::-webkit-details-marker{display:none}
+html body .split-details>summary span{display:grid;gap:3px}
+html body .split-details>summary strong{font-size:16px;color:#fff}
+html body .split-details>summary em{font-style:normal;font-size:13px;color:rgba(255,255,255,.55)}
+html body .split-details>summary i{font-style:normal;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#fff}
+html body .split-details[open]>summary{margin-bottom:12px}
+html body .split-panel{padding-top:18px;padding-bottom:18px}
+/* keep headings readable over the ink */
+html body .page-heading,html body .page-header,html body h1{text-shadow:0 2px 24px rgba(0,0,0,.85)}
+
+/* ---------- Group 3 finish: contrast, calmer pages ---------- */
+html body #content:not([data-page="Overview"]) .welcome-strip{display:none}
+html body .welcome-strip span{color:rgba(255,255,255,.62)!important}
+html body .welcome-strip strong{color:#fff!important}
+html body .account-card h2,html body .account-card h3,html body .account-card>strong:not(.account-balance),html body .account-card-title,html body .goal-card h3,html body .goal-card h2,html body .purchase-card h3{color:#fff!important}
+html body .account-card .muted,html body .goal-card .muted,html body .purchase-card .muted{color:rgba(255,255,255,.62)!important}
+html body .page-sub,html body .page-heading p,html body .page-header p{color:rgba(255,255,255,.66)}
+html body .panel-head p,html body .metric-note,html body .form-hint{color:rgba(255,255,255,.6)}
+html body .show-more-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 4px 4px;color:rgba(255,255,255,.6);font-size:13px}
+
+/* Tables and pills on dark */
+html body td,html body .tx-table td{color:rgba(255,255,255,.82)!important}
+html body th,html body .tx-table th{color:rgba(255,255,255,.5)!important;font-weight:600;letter-spacing:.1em}
+html body .tx-table tbody tr{border-color:rgba(255,255,255,.07)}
+html body .tx-table tbody tr:hover{background:rgba(255,255,255,.04)}
+html body .type-pill,html body .category-pill,html body .status-pill{background:rgba(255,255,255,.08)!important;color:rgba(255,255,255,.85)!important;border:1px solid rgba(255,255,255,.14);padding:5px 10px;border-radius:999px;font-size:10px;letter-spacing:.06em}
+html body .type-pill.income{background:rgba(255,255,255,.92)!important;color:#080808!important;border-color:transparent}
+html body .type-pill.transfer{background:transparent!important}
+html body td .positive,html body .positive{color:#fff!important}
+html body td .negative,html body .negative{color:rgba(255,255,255,.62)!important}
+html body td.descript,html body td strong{color:#fff!important}
+html body .budget-row h3{color:#fff!important}
+html body .budget-row h3 small{color:rgba(255,255,255,.62)!important}
+html body .budget-foot,html body .budget-foot span{color:rgba(255,255,255,.62)}
+
+/* Jarvis's living orb */
+html body .nsj-orb{will-change:translate,scale;transition:box-shadow .35s cubic-bezier(.16,1,.3,1)}
+html body .nsj-orb:hover{transform:none;box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.28),0 0 28px rgba(255,255,255,.12)}
+html body .nsj-orb:active,html body .nsj-orb.open{transform:none}
+html body .nsj-bubble{position:fixed;right:22px;bottom:96px;z-index:1499;max-width:min(300px,calc(100vw - 44px));display:grid;gap:8px;padding:14px 16px;border-radius:20px 20px 6px 20px;color:#fff;font-size:14px;line-height:1.4;background:rgba(14,14,16,.88);border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 50px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;pointer-events:none;transform:translateY(10px) scale(.94);transform-origin:100% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.16,1.4,.3,1)}
+html body .nsj-bubble.show{opacity:1;pointer-events:auto;transform:none;cursor:pointer}
+html body .nsj-bubble-actions{display:flex;gap:6px;justify-content:flex-end}
+html body .nsj-bubble-actions button{all:unset;cursor:pointer;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.75)}
+html body .nsj-bubble-actions button:hover{color:#fff;border-color:#fff}
+@media(max-width:820px){html body .nsj-bubble{bottom:calc(152px + env(safe-area-inset-bottom,0px));right:16px}}
+html.northstar-gated .nsj-bubble,html.nstour-locked .nsj-bubble{display:none!important}
+@media(prefers-reduced-motion:reduce){html body .nsj-bubble{transition:opacity .2s}}
+html body .split-inline{margin:10px 0 0;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04)}
+html body .split-inline.hidden{display:none}
+/* G5 launch moment: calm space, one steady star */
+.launch-moment{position:fixed;inset:0;z-index:100000;background:radial-gradient(ellipse at 50% 70%,#0b0f1c 0%,#05070d 55%,#000 100%);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;animation:launchIn 1.2s ease forwards;overflow:hidden}
+.launch-moment.launch-leaving{animation:launchOut .9s ease forwards}
+.launch-stars{position:absolute;inset:0;width:100%;height:100%}
+.launch-center{position:relative;z-index:1;width:min(640px,86vw);text-align:center;min-height:9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.launch-line{margin:0;font-size:clamp(1.3rem,4.6vw,2.1rem);line-height:1.35;font-weight:300;letter-spacing:.01em;opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease}
+.launch-line.launch-in{opacity:1;transform:none}
+.launch-line.launch-out{opacity:0;transform:translateY(-6px)}
+.launch-begin{appearance:none;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:14px 44px;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.launch-begin:hover,.launch-begin:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.launch-begin.hidden{display:none}
+.launch-skip{position:absolute;z-index:2;right:max(18px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));appearance:none;border:0;background:transparent;color:rgba(255,255,255,.6);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:10px}
+.launch-skip:hover{color:#fff}
+@keyframes launchIn{to{opacity:1}}
+@keyframes launchOut{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.launch-moment,.launch-line{animation:none;transition:none;opacity:1}.launch-line{transform:none}}
+/* G6 What's New */
+.wn-backdrop{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));animation:launchIn .35s ease forwards;opacity:0}
+.wn-backdrop.wn-leaving{animation:launchOut .3s ease forwards}
+.wn-panel{width:min(620px,100%);max-height:min(86vh,760px);display:flex;flex-direction:column;background:#0b0b0d;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:20px;overflow:hidden}
+.wn-scroll{overflow:auto;padding:26px 24px 8px;-webkit-overflow-scrolling:touch}
+.wn-lead{margin:0 0 16px;color:rgba(255,255,255,.7)}
+.wn-card{padding:0 0 22px;margin:0 0 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.wn-card:last-child{border-bottom:0;margin-bottom:0}
+.wn-meta{font-size:.72rem;letter-spacing:.16em;color:rgba(255,255,255,.55)}
+.wn-title{margin:6px 0 6px;font-size:1.35rem;font-weight:500;color:#fff}
+.wn-major .wn-title{font-size:clamp(1.7rem,6vw,2.3rem);font-weight:300}
+.wn-summary{margin:0 0 14px;color:rgba(255,255,255,.75)}
+.wn-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wn-list li{display:grid;gap:2px}
+.wn-list strong{font-weight:600;color:#fff}
+.wn-list span{color:rgba(255,255,255,.68);font-size:.95rem;line-height:1.45}
+.wn-foot{padding:14px 24px 20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:flex-end}
+.wn-ok{appearance:none;border:0;border-radius:999px;background:#fff;color:#000;font-weight:600;padding:12px 34px;cursor:pointer;font-size:1rem}
+.login-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}.login-legal a:hover{color:#fff}
+/* Headings stay readable over the flowing ink */
+html body .page-heading .eyebrow,html body .page-heading .page-kicker{color:rgba(255,255,255,.8);text-shadow:0 1px 10px #000,0 0 3px #000}
+html body .page-heading p,html body .page-heading .page-sub{color:rgba(255,255,255,.88);text-shadow:0 1px 12px #000,0 0 3px rgba(0,0,0,.9)}
+html body .stock-disclosure a,html body .stock-connect a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+/* Plan screen: readable summary cards and group headings on black */
+html body .purchase-summary>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:none;color:#fff}
+html body .purchase-summary>div span{color:rgba(255,255,255,.7)}
+html body .purchase-summary>div strong{color:#fff}
+html body .purchase-group-title h2,html body .priority-group .purchase-group-title h2{color:#fff}
+html body .purchase-group-title p{color:rgba(255,255,255,.72)}
+html body .purchase-group-count{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:none}
+/* Stocks heading readable over the ink */
+html body .stock-heading .eyebrow{color:rgba(255,255,255,.82);text-shadow:0 1px 10px #000,0 0 3px #000}
+html body .stock-heading p{color:rgba(255,255,255,.9);text-shadow:0 1px 12px #000,0 0 3px rgba(0,0,0,.9)}
+html body .stk-status{color:rgba(255,255,255,.8)}
+html body [class*="priority-group"] .purchase-group-title h2{color:#fff}
+/* ---------- design pass: sleeker headings, deeper ink ---------- */
+/* The label above every title carried no information, so it is gone. */
+html body .page-heading .eyebrow{display:none}
+html body .page-heading h1,html body .stock-heading h1{font-weight:300;font-size:clamp(2.2rem,5.2vw,3.4rem);letter-spacing:-.035em;line-height:1.04}
+html body .page-heading{margin-bottom:26px}
+
+/* ---------- performance: no live blur over moving ink ---------- */
+/* Blurring every card against an animated background made desktop Chrome crawl and freeze, especially with a dialog open.
+   Panels are slightly more solid instead, which looks the same on black and costs nothing. */
+html body *,html body *::before,html body *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .panel,html body .metric-card{background-color:rgba(13,13,15,.88)}
+html body .topbar{background:rgba(5,5,6,.92)!important}
+html body .mobile-dock,html body .nsx-dock,html body .dock{background:rgba(14,14,16,.94)!important}
+html body .modal-backdrop,html body .confirm-backdrop{background:rgba(0,0,0,.8)!important}
+/* Nothing needs to move behind a dialog, a tour or the launch moment. */
+html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour) body::before,
+html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour)::before,
+html:has(.modal-backdrop,.confirm-backdrop,.launch-moment,.wn-backdrop,.nstour) body::after{animation-play-state:paused}
+html body .account-portfolio{border-style:dashed!important;border-color:var(--line-strong)!important}
+html body .account-card .muted,html body .account-card .minimum-note{color:rgba(255,255,255,.66)!important}
+html body .account-card .account-balance{letter-spacing:-.02em}
+
+/* Page change: content rises in, one block after another. */
+@keyframes nsPageIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+html body #content.nsx-page-enter>*{animation:nsPageIn .7s cubic-bezier(.16,1,.3,1) both}
+html body #content.nsx-page-enter>*:nth-child(2){animation-delay:.07s}
+html body #content.nsx-page-enter>*:nth-child(3){animation-delay:.14s}
+html body #content.nsx-page-enter>*:nth-child(4){animation-delay:.21s}
+html body #content.nsx-page-enter>*:nth-child(n+5){animation-delay:.28s}
+@media(prefers-reduced-motion:reduce){html body #content.nsx-page-enter>*{animation:none}}
+
+/* Stepped-up page change (Chrome and Safari): the old page lifts away, the new one settles in with a light sweep. */
+html body #content{view-transition-name:nspage}
+::view-transition-group(nspage){animation-duration:.55s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+::view-transition-old(nspage){animation:nsOut .26s cubic-bezier(.5,0,.9,.4) both}
+::view-transition-new(nspage){animation:nsIn .6s cubic-bezier(.16,1,.3,1) .12s both}
+@keyframes nsOut{to{opacity:0;transform:translateY(-14px) scale(.985)}}
+@keyframes nsIn{from{opacity:0;transform:translateY(26px) scale(1.012)}to{opacity:1;transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+html body .topbar::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:translateX(-100%);opacity:0}
+@keyframes nsSweep{0%{transform:translateX(-100%);opacity:1}100%{transform:translateX(100%);opacity:0}}
+html:has(#content.nsx-page-enter) body .topbar::after{animation:nsSweep .9s ease-out both}
+@media(prefers-reduced-motion:reduce){::view-transition-group(nspage),::view-transition-old(nspage),::view-transition-new(nspage){animation:none}}
+
+/* Signed-out screen: keep it light. Nothing in the hidden app moves, and the big full-screen effects hold still. */
+html.northstar-gated .app-shell *,html.northstar-gated .app-shell *::before,html.northstar-gated .app-shell *::after,
+html.northstar-gated .mobile-dock *,html.northstar-gated .nsj-orb *{animation:none!important}
+html.northstar-gated .login-gate::before,html.northstar-gated .welcome-screen::before,html.northstar-gated .welcome-glow{animation:none!important}
+html.northstar-gated body::before,html.northstar-gated html::before{display:none}
+
+/* Design pass: strictly black and white. */
+html body .ns-goal-ring circle:first-of-type{stroke:rgba(255,255,255,.14)!important}
+html body .ns-goal-ring circle:last-of-type{stroke:#fff!important}
+html body .ns-goal-ring b{color:#fff!important}
+html body .goal-progress-track .progress-fill,html body .goal-card .progress-fill{background:linear-gradient(90deg,#5c5c62,#fff)!important}
+html body .stock-heading .eyebrow{display:none}
+html body .stock-heading h1{font-weight:300;letter-spacing:-.035em;font-size:clamp(2.4rem,5vw,4rem);line-height:1.02}
+html body .stock-intro{border:0!important;background:transparent!important;box-shadow:none!important}
+
+/* Light mode (automatic on slow computers): nothing moves, no big drifting layers. */
+html.ns-lite *,html.ns-lite *::before,html.ns-lite *::after{animation:none!important;transition:none!important}
+html.ns-lite body::before,html.ns-lite::before,html.ns-lite::after,html.ns-lite body::after{display:none!important}
+html.ns-lite body{background:#050506!important}
+
+/* ============================================================
+   THE BIG DESIGN PASS: live ink, mouse, moments (fx.mjs) + polish
+   ============================================================ */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+
+/* ---------- live ink and mouse layers ---------- */
+.nsfx-ink{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.nsfx-light,.nsfx-ring,.nsfx-ripple,.nsfx-edge,.nsfx-tip,.nsfx-front{position:fixed;pointer-events:none}
+.nsfx-light{left:-260px;top:-260px;width:520px;height:520px;z-index:1;opacity:0;transition:opacity .5s ease;background:radial-gradient(circle,rgba(255,255,255,.13),rgba(255,255,255,.05) 36%,transparent 68%)}
+.nsfx-ring{left:-15px;top:-15px;width:30px;height:30px;box-sizing:border-box;border-radius:50%;z-index:100002;border:1.5px solid rgba(255,255,255,.62);opacity:0;transition:opacity .2s ease}
+html.nsfx-mouse .nsfx-light{opacity:1}
+html.nsfx-mouse .nsfx-ring{opacity:1}
+html.nsfx-mouse .nsfx-ring.hide{opacity:0}
+html.northstar-gated .nsfx-light{z-index:100001}
+.nsfx-ripple{width:520px;height:520px;z-index:1;border-radius:50%;background:radial-gradient(circle,transparent 56%,rgba(255,255,255,.34) 66%,transparent 70%)}
+.nsfx-edge{z-index:3;opacity:0;transition:opacity .25s ease;overflow:hidden}
+.nsfx-edge.show{opacity:1}
+.nsfx-edge i{position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(circle 260px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.95),rgba(255,255,255,.12) 60%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.nsfx-edge b{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle 300px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.065),transparent)}
+/* on a slow computer the extras leave one at a time (see tier() in fx.mjs) */
+html.nsfx-t1 .nsfx-light,html.nsfx-t2 .nsfx-edge,html.nsfx-t2 .nsfx-ink,html.nsfx-t3 .nsfx-ring{display:none!important}
+html.ns-lite .nsfx-ink,html.ns-lite .nsfx-light,html.ns-lite .nsfx-ring,html.ns-lite .nsfx-edge,html.ns-lite .nsfx-front{display:none!important}
+@media not all and (hover:hover) and (pointer:fine){.nsfx-light,.nsfx-ring,.nsfx-edge{display:none!important}}
+
+/* chart read-out */
+.nsfx-tip{left:0;top:0;z-index:70;min-width:150px;padding:11px 14px 12px;border-radius:14px;background:#f5f5f6;color:#050506;display:grid;gap:5px;font-size:12px;opacity:0;transition:opacity .14s ease,transform .22s var(--ease-out)}
+.nsfx-tip.show{opacity:1}
+.nsfx-tip strong{font-size:12px;font-weight:700;color:#050506}
+.nsfx-tip span{display:flex;justify-content:space-between;gap:18px;font-variant-numeric:tabular-nums}
+.nsfx-tip em{font-style:normal;color:#5b5b61}.nsfx-tip b{font-weight:700;color:#050506}
+html body .ns-flow-column{border-radius:10px;transition:background-color .16s ease,opacity .16s ease}
+html body .ns-flow-plot.nsfx-scrub .ns-flow-column{opacity:.36}
+html body .ns-flow-plot.nsfx-scrub .ns-flow-column.nsfx-on{opacity:1;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
+
+/* ---------- ink-drop page change ---------- */
+html body #mobileDock{view-transition-name:nsdock}
+html body .topbar{view-transition-name:nstop}
+html body .nsj-orb{view-transition-name:nsorb}
+::view-transition{pointer-events:none}
+::view-transition-group(nstop),::view-transition-group(nsdock),::view-transition-group(nsorb){animation-duration:.01s;z-index:5}
+::view-transition-old(nstop),::view-transition-old(nsdock),::view-transition-old(nsorb){animation:none;opacity:0}
+::view-transition-new(nstop),::view-transition-new(nsdock),::view-transition-new(nsorb){animation:none}
+.nsfx-front{width:760px;height:760px;margin:-380px 0 0 -380px;z-index:3;view-transition-name:nsfront;
+  background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-380 -380 760 760'%3E%3Cdefs%3E%3CradialGradient id='a' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='372'%3E%3Cstop offset='.7' stop-color='%23000' stop-opacity='0'/%3E%3Cstop offset='.79' stop-color='%23000'/%3E%3Cstop offset='.9' stop-color='%23060607'/%3E%3Cstop offset='1' stop-color='%23191a1c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' stroke='%23fff' stroke-width='2.4' stroke-opacity='.85' d='M344 0C352 66 306 96 312 158 316 214 236 224 206 276 172 330 112 300 60 338 8 372-40 326-102 330-166 332-182 262-240 238-300 210-290 150-330 104-368 56-326 8-344-54-358-114-290-138-268-196-246-252-184-250-138-296-94-338-40-318 14-342 74-366 112-312 166-298 224-282 230-222 280-184 330-146 334-66 344 0Z'/%3E%3C/svg%3E")}
+html.ns-drop::view-transition-group(nspage){animation:none}
+html.ns-drop::view-transition-old(nspage){animation:none;opacity:1;transform:translateY(var(--old-y,0))}
+html.ns-drop::view-transition-new(nspage){animation:nsBloom .62s cubic-bezier(.45,.05,.2,1) both}
+html.ns-drop::view-transition-group(nsfront){z-index:4;animation:none}
+html.ns-drop::view-transition-new(nsfront){animation:nsFront .62s cubic-bezier(.45,.05,.2,1) both;opacity:1}
+@keyframes nsBloom{from{clip-path:circle(0 at var(--drop-x,50%) var(--drop-y,50%))}to{clip-path:circle(var(--drop-r,150vmax) at var(--drop-x,50%) var(--drop-y,50%))}}
+@keyframes nsFront{from{transform:scale(.01) rotate(-24deg);opacity:1}82%{opacity:1}to{transform:scale(var(--drop-s,6)) rotate(10deg);opacity:.0}}
+
+
+/* ---------- rolling balance and settling headline ---------- */
+.nsfx-roll{display:inline-flex}
+.nsfx-reel{position:relative;display:inline-block;overflow:hidden;height:1em;line-height:1}
+.nsfx-reel u{visibility:hidden;text-decoration:none}
+.nsfx-strip{position:absolute;left:0;top:0;display:block;will-change:transform}
+.nsfx-strip i{display:block;height:1em;line-height:1;font-style:normal}
+.nsfx-ch{display:inline-block;white-space:pre}
+
+/* ---------- goal reached ---------- */
+.nsfx-stars{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+html body .goal-celebration::before{background:rgba(3,3,4,.86);animation:none;opacity:1}
+html body .goal-celebration.has-stars{animation:goalCelebrateFade 3.9s ease forwards;align-items:end;padding-bottom:12vh}
+html body .goal-celebration.has-stars .goal-celebration-mark,html body .goal-celebration-card small{display:none}
+html body .goal-celebration-card{background:none;border:0;box-shadow:none}
+html body .goal-celebration.has-stars .goal-celebration-card{animation:nsPageIn .8s 1.25s var(--ease-out) both}
+html body .goal-celebration-card h2{font-weight:300;font-size:clamp(26px,5vw,46px);letter-spacing:-.035em}
+html body .goal-celebration-card p{font-size:14px;color:rgba(255,255,255,.72)}
+
+/* ---------- one quiet system: no leftover tints ---------- */
+html body .ns-graph::before{background:none}
+html body .ns-graph{--graph-ink:#f2f2f3;--graph-muted:#a3a3a8;--graph-green:#fff;--graph-red:#6f6f75;--graph-blue:#96969c}
+html body .ns-graph-kicker,html body .stock-kicker{display:none}
+html body .ns-graph h2,html body .panel h2,html body .panel-head h2{font-weight:600;letter-spacing:-.02em;font-size:17px}
+html body .ns-graph-details,html body .ns-graph-details summary,html body .ns-graph-foot,html body .ns-list-caption,html body .ns-mini-head,html body .ns-mini-head span,html body .ns-mini-note,html body .ns-graph-note,html body .ns-graph-legend,html body .ns-flow-months,html body .ns-flow-axis,html body .ns-goal-copy span,html body .ns-scenario-controls label,html body .ns-scenario-controls label small,html body .ns-scenario-summary,html body .ns-mix-item small,html body .ns-donut-center span,html body .ns-category-list span{color:#a3a3a8}
+html body .ns-graph-details summary:hover{color:#fff}
+html body .ns-goal-copy strong,html body .ns-list-label strong,html body .ns-list-label span,html body .ns-category-list strong,html body .ns-donut-center strong,html body .ns-scenario-summary strong{color:#fff}
+html body .ns-graph-details summary:focus-visible,html body .stk-plot:focus-visible,html body .stock-open:focus-visible,html body .breadcrumb-home:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html body .ns-scenario-target{border-top-color:rgba(255,255,255,.55)}
+html body .ns-scenario-target span{background:#0b0b0d;color:#d6d6d9}
+html body .ns-scenario-error{background:rgba(240,137,125,.08);border-color:rgba(240,137,125,.35);color:#f4b0a7}
+html body .ns-flow-months .is-end-date{color:#fff}
+html body .ns-flow-column.is-end-date{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+html body .ns-target-late,html body .warning-text,html body .form-error,html body .stk-error,html body .split-warning,html body .vault-error,html body .account-balance-warning,html body .danger-text,html body .recurring-item.is-due .recent-amount span{color:#f0897d!important}
+html body .ns-flow-bar{border-radius:7px 7px 2px 2px;width:clamp(7px,1.5vw,22px)}
+html body .ns-mini-plot .ns-flow-bar{width:clamp(5px,1vw,11px);border-radius:4px 4px 1px 1px}
+html body .ns-flow-bar.is-in,html body .ns-flow-bar.is-a{background:linear-gradient(180deg,#fff,#b9b9bf)!important;box-shadow:none!important}
+html body .ns-flow-bar.is-out,html body .ns-flow-bar.is-b{background:linear-gradient(180deg,#77777e,#3b3b40)!important}
+@supports selector(:has(*)){
+  html body .ns-donut circle{transition:opacity .2s ease}
+  html body .ns-category-layout:has(li:nth-child(1):hover) .ns-donut g circle:not(:nth-child(1)),html body .ns-category-layout:has(li:nth-child(2):hover) .ns-donut g circle:not(:nth-child(2)),html body .ns-category-layout:has(li:nth-child(3):hover) .ns-donut g circle:not(:nth-child(3)),html body .ns-category-layout:has(li:nth-child(4):hover) .ns-donut g circle:not(:nth-child(4)),html body .ns-category-layout:has(li:nth-child(5):hover) .ns-donut g circle:not(:nth-child(5)),html body .ns-category-layout:has(li:nth-child(6):hover) .ns-donut g circle:not(:nth-child(6)){opacity:.18}
+}
+/* endless shimmer on every bar cost most of the frame rate and added a purple tint */
+html body .progress-fill::after{content:none;animation:none}
+html body .progress-fill.over{background:linear-gradient(90deg,#8f3a30,#f0897d)!important}
+html body .breadcrumb-logo,html body .avatar-logo{filter:none}
+html body .goal-card-journey.goal-complete{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 60%),#0b0b0d!important;border-color:rgba(255,255,255,.4)!important}
+html body .goal-achieved-badge{background:#fff;color:#050506;border-color:#fff}
+html body .priority,html body .purchase-tile .priority,html body .priority.high{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)}
+html body .priority.high{background:#fff!important;color:#050506!important}
+html body .stock-heading-tag::before,html body .stock-feed-dot::before,html body .stock-save-dot{background:#7c7c83!important}
+html body .stock-feed-dot[data-state="open"]::before,html body .stock-save-status[data-tone="ok"] .stock-save-dot{background:#fff!important}
+html body .stock-feed-dot[data-state="error"]::before,html body .stock-save-status[data-tone="warn"] .stock-save-dot{background:#f0897d!important}
+html body .stock-value .stock-up,html body .stock-quote-meta .stock-live,html body .stk-up{color:#fff}
+html body .stock-value .stock-down,html body .stk-down{color:#9b9ba1}
+html body .stk-svg,html body .stk-svg[data-tone="down"],html body .portfolio-chart{color:#fff}
+html body .split-total.split-ok{color:#fff}
+html body .goal-card hr,html body .modal-actions,html body .modal-foot,html body .form-actions,html body .confirm-dialog-actions{border-top:1px solid rgba(255,255,255,.1)!important}
+html body .toast{background:#f5f5f6;color:#050506;border:0;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.6);font-size:13px;font-weight:600}
+html body .toast button{color:#4c4c52}html body .toast .toast-undo{color:#050506;border-color:rgba(0,0,0,.25)}
+@keyframes nsyFlashUp{0%{background:rgba(255,255,255,.26)}100%{background:transparent}}
+@keyframes nsyFlashDown{0%{background:rgba(255,255,255,.12)}100%{background:transparent}}
+@keyframes nsyNew{0%{background:rgba(255,255,255,.18);transform:translate3d(0,-6px,0)}60%{transform:none}100%{background:transparent}}
+@keyframes nsyOrb{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.3)}50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+html body #mobileDock .dock-item.home-shortcut-highlight::after{box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.4)}
+
+/* dialogs */
+html body .confirm-dialog-icon,html body .confirm-dialog-icon.danger,html body .confirm-dialog-icon.confirm-danger{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:none}
+html body .confirm-dialog-icon.danger,html body .confirm-dialog-icon.confirm-danger{color:#f0897d;border-color:rgba(240,137,125,.35)}
+html body .confirm-dialog h2,html body .modal h2{color:#fff;font-size:21px;font-weight:400;letter-spacing:-.025em}
+html body .confirm-dialog .eyebrow,html body .modal .eyebrow{display:none}
+html body .confirm-dialog-message{color:rgba(255,255,255,.74);font-size:14px}
+html body .confirm-dialog-detail{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.7);font-size:12.5px}
+html body .confirm-dialog-detail-icon{color:#fff}
+html body .vault-confirm-dialog{background:#0c0c0e!important}
+html body .close-x,html body .modal-close{color:rgba(255,255,255,.7)}html body .close-x:hover,html body .modal-close:hover{color:#fff}
+@keyframes nsRiseIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+html body .modal-backdrop .modal:not(.nsx-still),html body .confirm-backdrop .confirm-dialog{animation:nsRiseIn .34s var(--ease-out) both}
+
+/* command palette (Ctrl K) */
+html body .nsx-scrim{background:rgba(0,0,0,.76)}
+html body .nsx-panel{background:#0c0c0e;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 110px rgba(0,0,0,.8);color:#fff}
+html body .nsx-panel::before{display:none}
+html body .nsx-search{border-bottom-color:rgba(255,255,255,.1)}html body .nsx-search input{color:#fff!important}
+html body .nsx-item,html body .nsx-row{color:rgba(255,255,255,.82)}
+html body .nsx-item[aria-selected="true"]{background:#f5f5f6;color:#050506;box-shadow:none}
+html body .nsx-item[aria-selected="true"] .nsx-tag{color:#5b5b61}
+html body .nsx-hint{border-color:rgba(255,255,255,.2)}html body .nsx-keys{border-top-color:rgba(255,255,255,.1)}
+html body .nsx-keys kbd,html body .nsx-row kbd{background:rgba(255,255,255,.1);color:#fff}
+
+/* dock: flat black glass, white pill */
+html body #mobileDock{background:rgba(13,13,15,.96)!important;border:1px solid rgba(255,255,255,.17)!important;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+html body #mobileDock::before{display:none}
+html body #mobileDock .dock-item{color:rgba(255,255,255,.66)}html body #mobileDock .dock-item:hover{color:#fff;background:transparent!important}
+html body #mobileDock .dock-item.active,html body #mobileDock .dock-more.is-current{color:#050506}
+html body #mobileDock .dock-indicator{background:#fff;box-shadow:none;transition:transform .5s var(--ease-out),width .5s var(--ease-out)}
+html body #mobileDock .dock-icon{transform-origin:50% 100%}
+html body #mobileDock .dock-reminder{background:#fff;color:#050506;box-shadow:0 0 0 2px #0d0d0f}
+html body .dock-menu{background:#0d0d0f;border-color:rgba(255,255,255,.17);box-shadow:0 18px 50px rgba(0,0,0,.7)}
+html body .dock-menu-title{display:none}
+
+/* Jarvis: a black pearl */
+html body .nsj-orb{background:radial-gradient(circle at 50% 120%,rgba(255,255,255,.22),transparent 46%),radial-gradient(circle at 36% 24%,#3c3c42,#101012 46%,#000 78%)!important;border:0!important;box-shadow:0 16px 36px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.2)!important}
+html body .nsj-orb::before{inset:0;z-index:0;filter:none;opacity:1;animation:none;background:radial-gradient(ellipse 34% 22% at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,.16) 60%,transparent 72%);width:46px;height:34px;left:6px;top:4px;right:auto;bottom:auto;translate:var(--gx,-4px) var(--gy,-3px);rotate:-28deg}
+html body .nsj-orb svg{position:relative;z-index:1}
+html body .nsj-orb .nsj-live{background:#fff;box-shadow:none;animation:none;width:6px;height:6px}
+.nsj-trail{position:fixed;z-index:1498;border-radius:50%;pointer-events:none;background:#050506;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);right:22px;opacity:0}
+html.northstar-gated .nsj-trail,html.ns-lite .nsj-trail{display:none!important}
+html body .nsj-bubble{background:#f5f5f6;color:#050506;border:0;border-radius:20px 20px 6px 20px;bottom:calc(166px + env(safe-area-inset-bottom,0px));padding:14px 16px;font-weight:500}
+html body .nsj-bubble-actions button{color:#4c4c52;border-color:rgba(0,0,0,.2)}html body .nsj-bubble-actions button:hover{color:#050506;border-color:#050506}
+html body .nsj-badge.cloud{background:rgba(255,255,255,.1)}
+html body .nsj-btn.rec{background:#fff;color:#050506;animation-name:nsyOrb}
+html body .nsj-switch[aria-checked="true"]{background:#fff}
+html body .nsj-status-line.ok i{background:#fff;box-shadow:none}
+
+/* type: money is large and light, never shouting */
+html body .ns-lead-value{font-family:Manrope,sans-serif;font-weight:300;font-size:clamp(46px,7.6vw,104px);letter-spacing:-.06em}
+html body .ns-lead-label,html body .ns-lead-stats span,html body .purchase-summary>div span{letter-spacing:0;text-transform:none;font-size:13px;font-weight:500;color:rgba(255,255,255,.64)}
+html body .ns-lead-stats strong{font-weight:500}
+html body .ns-lead{padding:40px 42px}
+html body .ns-lead::after{right:-150px;top:-190px;width:620px;height:620px}
+html body .account-card .account-balance{font-weight:400;letter-spacing:-.04em;font-size:clamp(26px,2.6vw,34px)}
+@media(max-width:820px){html body .ns-lead{padding:26px 22px}}
+
+/* touch and press */
+html body .primary-btn{border-radius:14px;transition:background-color .2s ease,transform .16s var(--ease-out),box-shadow .2s ease}
+html body .primary-btn:active,html body .secondary-btn:active,html body .action-btn:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+  html body .stock-row:hover,html body .recent-item:hover{background:rgba(255,255,255,.045)!important}
+  html body .breadcrumb-home .breadcrumb-logo{transition:transform .9s var(--ease-out)}
+  html body .breadcrumb-home:hover .breadcrumb-logo{transform:rotate(180deg) scale(1.12)}
+}
+/* sign-in: the ink is the picture, so the dotted grid and orbit lines go */
+html body .login-gate .welcome-starfield,html body .login-gate .welcome-glow,html body .login-gate .welcome-orbit,html body .login-gate .welcome-orbit-dot,html body .login-gate .welcome-kicker{display:none}
+html body .login-gate::after{display:none}
+html body .login-gate{background:#050506 url("ink-a.webp?v=4") center/cover no-repeat!important}
+html body .login-gate::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(5,5,6,.72) 0 20%,transparent 62%)!important;opacity:1;transform:none;z-index:0;filter:none}
+html body .login-gate .nsfx-ink{position:absolute;z-index:0}
+html body .login-gate h1,html body .login-gate p{text-shadow:0 0 22px #050506,0 0 8px #050506}
+html body .login-gate h1{font-weight:300;font-size:clamp(36px,6vw,64px);letter-spacing:-.04em;line-height:1.02;font-family:Manrope,sans-serif;text-wrap:balance}
+html body .login-gate h1 em{font-style:normal;font-weight:300;color:#fff}
+html body .login-gate .login-card{width:min(100%,560px)}
+html body .login-gate .welcome-art{min-height:190px}
+@media(prefers-reduced-motion:reduce){html.ns-drop::view-transition-old(nspage),html.ns-drop::view-transition-new(nspage),html.ns-drop::view-transition-new(nsfront){animation:none}html body .modal-backdrop .modal,html body .confirm-backdrop .confirm-dialog{animation:none!important}}
+html body .login-gate h1,html body .page-heading h1,html body .stock-heading h1{word-spacing:.07em}
+html body .login-gate .welcome-hero-logo svg rect,html body .login-gate svg.welcome-hero-logo rect{display:none}
+html body .login-gate .welcome-art .welcome-hero-logo{background:none!important;border:0!important;box-shadow:none!important;outline:0}
+html body .login-gate .welcome-art .welcome-hero-logo::before,html body .login-gate .welcome-art .welcome-hero-logo::after{display:none}
+html body .modal .field-label,html body .confirm-dialog .field-label,html body .content .field-label,html body .field-label span{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:rgba(255,255,255,.7)}
+html body .close-x,html body .modal-close{font-size:22px;line-height:1}
+html body .nsx-search input:focus,html body .nsx-search input:focus-visible{outline:none;box-shadow:none!important}
+html body .login-gate .login-foot,html body .login-gate .login-note{text-transform:none;letter-spacing:0;font-size:13px}
+
+/* ---------- readable everywhere: nothing dark on dark, nothing white on white ---------- */
+html body .mini-account b,html body .upcoming-item b,html body .account-balance-tile-name,html body .stock-list-panel h2,html body .purchase-price,html body .purchase-tile-price{color:#fff}
+html body .mini-account b.negative{color:#f0897d!important}
+html body .breadcrumb-brand b,html body .sync-state,html body .account-balance-tile-type,html body .account-balance-meta span,html body .account-balance-tile span:not([class]),html body .account-card span:not([class]),html body .mini-account span,html body .upcoming-item span,html body .recent-description span,html body .recent-amount span,html body .purchase-tile-meta span,html body .purchase-tile-context,html body .purchase-tile span:not([class]),html body .small-disclaimer,html body .purchase-date-note,html body .muted-small,html body .purchase-sort-note span,html body .checkbox-line,html body .settings-advanced p,html body .page-footer,
+html body .stock-list-panel p,html body .stock-list-panel label,html body .stock-identity-copy small,html body .stock-open-hint,html body .stock-value small,html body .stock-quote-meta,html body .stock-footnote,html body .stock-remove,html body .stock-list-meta span{color:#a3a3a8}
+html body .checkbox-line{color:rgba(255,255,255,.88);font-size:14px}
+html body .ns-mini-head span:last-child{color:#a3a3a8;text-transform:lowercase;letter-spacing:0}
+html body .guide-plan-item,html body .guide-response,html body .purchase-allocation-form,html body .purchase-research,html body .vault-warning,html body .sync-issue-line{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.12)!important;color:rgba(255,255,255,.75)}
+html body .purchase-research,html body .purchase-allocation-form{border-radius:14px;padding:14px}
+html body .guide-plan-item p,html body .purchase-allocation-form p{color:#a3a3a8}html body .purchase-research-link{color:#fff;text-decoration:underline;text-underline-offset:3px}
+html body .purchase-detail-intro .eyebrow,html body .guide-hero .eyebrow{display:none}
+html body .sync-issue-copy strong,html body .sync-issue-actions .text-btn,html body .sync-issue-line code{color:#fff}html body .sync-issue-line code{background:rgba(255,255,255,.1)}
+html body .stock-list-actions button,html body .stock-add-form button{background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.18)}
+html body .stock-list-actions button:hover,html body .stock-add-form button:hover{background:rgba(255,255,255,.12)}
+html body .stock-list-actions button:disabled{color:#8b8b91;opacity:1}
+html body .stock-page [class*="monogram"],html body .stock-page [class*="avatar"],html body .stock-row [class*="mark"],html body .stock-row [class*="badge"]{background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important}
+html body .stock-row{border-radius:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+html body .stock-row+.stock-row{border-top:1px solid rgba(255,255,255,.08)!important}
+/* hairlines, not white bars */
+html body .recent-item,html body .mini-account,html body .upcoming-item,html body .setting-row,html body .settings-row,html body .data-row{border-color:rgba(255,255,255,.08)!important}
+html body .account-card hr,html body .panel hr{border:0;height:1px;background:rgba(255,255,255,.1)!important}
+/* sliders and ticks */
+html body input[type=checkbox],html body input[type=radio]{accent-color:#fff;width:17px;height:17px;color-scheme:dark}
+html body input[type=range]{accent-color:#fff;border:0!important;background:transparent!important}
+/* Plan: a group with one item should not be a tall, mostly empty card */
+html body .purchase-tile{min-height:0;aspect-ratio:auto;height:auto;display:flex;flex-direction:column}
+html body .purchase-tile-grid{align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+html body .purchase-group-title .priority,html body .purchase-group-title .purchase-complete-label{display:none}
+html body .purchase-tile .priority,html body .purchase-tile .purchase-complete-label{display:none}
+html body .purchase-group-title h2{font-weight:400;font-size:22px;letter-spacing:-.025em}
+@media(max-width:600px){html body .purchase-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body #nsGoalScenarios{margin-top:16px}
+html body .purchase-summary>div span,html body .purchase-summary>div small{text-transform:none!important}
+html body .ns-mini-chart,html body .setting-action{border-color:rgba(255,255,255,.09)!important}
+html body .stock-list-actions button:disabled,html body button:disabled.primary-btn{background:rgba(255,255,255,.06)!important;color:#a3a3a8!important;border-color:rgba(255,255,255,.12)!important;box-shadow:none!important;opacity:1}
+html body .purchase-allocation-label,html body .form-hint,html body .settings-advanced p.form-hint,html body .settings-layout .panel p,html body .content .small-disclaimer{color:#a3a3a8!important}
+html body .priority-group-high h2::after,html body .priority-group-medium h2::after,html body .priority-group-low h2::after{content:" priority"}
+@media(min-width:1180px){html body .settings-layout{display:block!important;columns:2;column-gap:16px;max-width:none!important}html body .settings-layout>.panel,html body .settings-layout>*{break-inside:avoid;margin:0 0 16px;width:100%;box-sizing:border-box}}
+@media(max-width:600px){html body .nsj-bubble{bottom:calc(158px + env(safe-area-inset-bottom,0px))}}
+html body .settings-layout .setting-action{flex-wrap:wrap}html body .settings-layout .setting-action>div:first-child{flex:1 1 220px}
+html body .login-gate .login-fine{text-transform:none;letter-spacing:0;font-size:13px;color:rgba(255,255,255,.66)}
+html body .login-gate .welcome-art{scale:1.35}

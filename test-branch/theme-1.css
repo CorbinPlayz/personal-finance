@@ -586,16 +586,6 @@ html body .login-gate h1 em{font-style:normal;font-weight:300;color:#fff}
 html body .login-gate .login-card{width:min(100%,560px)}
 html body .login-gate .welcome-art{min-height:190px}
 @media(prefers-reduced-motion:reduce){html.ns-drop::view-transition-old(nspage),html.ns-drop::view-transition-new(nspage),html.ns-drop::view-transition-new(nsfront){animation:none}html body .modal-backdrop .modal,html body .confirm-backdrop .confirm-dialog{animation:none!important}}
-/* launch moment */
-.launch-moment{background:#000}
-.launch-moment.launch-leaving{animation:none;opacity:1;background:transparent;pointer-events:none}
-.launch-moment.launch-leaving .launch-center,.launch-moment.launch-leaving .launch-skip{opacity:0;transition:opacity .3s ease}
-.launch-line{font-family:Manrope,sans-serif;font-size:clamp(1.5rem,4.4vw,2.9rem);letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
-.launch-center{width:min(860px,88vw);margin-top:26vh}
-.launch-begin{letter-spacing:0;text-transform:none;font-size:1.05rem;background:#fff;color:#050506;border-color:#fff;font-weight:600}
-.launch-begin:hover,.launch-begin:focus-visible{background:#dcdcdf;outline:2px solid #fff;outline-offset:4px}
-.launch-skip{letter-spacing:0;text-transform:none;font-size:.95rem}
-html.ns-lite .launch-moment,html.ns-lite .launch-line.launch-in{opacity:1!important}
 html body .login-gate h1,html body .page-heading h1,html body .stock-heading h1{word-spacing:.07em}
 html body .login-gate .welcome-hero-logo svg rect,html body .login-gate svg.welcome-hero-logo rect{display:none}
 html body .login-gate .welcome-art .welcome-hero-logo{background:none!important;border:0!important;box-shadow:none!important;outline:0}
@@ -647,17 +637,3 @@ html body .priority-group-high h2::after,html body .priority-group-medium h2::af
 html body .settings-layout .setting-action{flex-wrap:wrap}html body .settings-layout .setting-action>div:first-child{flex:1 1 220px}
 html body .login-gate .login-fine{text-transform:none;letter-spacing:0;font-size:13px;color:rgba(255,255,255,.66)}
 html body .login-gate .welcome-art{scale:1.35}
-
-/* ---------- 1.0 countdown ---------- */
-html.ns-hold .login-gate .login-card{opacity:0}
-html.ns-counting,html.ns-counting body{overflow:hidden!important}
-.nscount{position:fixed;inset:0;z-index:100010;background:#000;color:#fff}
-.nscount canvas{position:absolute;inset:0;width:100%;height:100%}
-.nscount-in{position:absolute;left:0;right:0;top:48%;padding:0 20px;text-align:center;transition:opacity .4s ease}
-html body .nscount h1{margin:0;font:300 clamp(20px,3.4vw,34px)/1.2 Manrope,sans-serif;letter-spacing:-.025em;text-shadow:none}
-.nscount-time{display:flex;justify-content:center;font:200 clamp(104px,23vw,290px)/1 Manrope,sans-serif;letter-spacing:-.05em;margin:.02em 0 .06em}
-.nscount-time span{display:inline-block;width:.62em;text-align:center}
-.nscount-time .colon{width:.26em}
-.nscount.last .nscount-time{font-weight:300}
-.nscount p{margin:0;font-size:16px;color:rgba(255,255,255,.72)}
-.nscount.done .nscount-in{opacity:0}

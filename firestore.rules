@@ -1,6 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Daily version-history snapshots (owner only). Publish this to switch on Version history.
+    match /users/{userId}/versions/{day} {
+      allow read, create, update, delete: if request.auth != null && request.auth.uid == userId;
+    }
     match /users/{userId}/northstar/financeData {
       function owner() {
         return request.auth != null && request.auth.uid == userId;
